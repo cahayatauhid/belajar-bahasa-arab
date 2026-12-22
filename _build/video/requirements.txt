@@ -1,0 +1,7 @@
+uharfbuzz==0.57.0
+fonttools==4.69.1
+brotli==1.2.1
+cairocffi==1.7.1
+sherpa-onnx==2.0.4
+soundfile==0.14.0
+numpy==2.5.5

@@ -17,3 +17,10 @@ out/
 !workbook/pelajaran-*/index.pdf
 !assets/**/*.pdf
 _build/cache/
+
+# Video: model suara, hasil render, kunci layanan
+_build/video/models/
+video/**/*.mp4
+video/**/*.wav
+video/**/gambar-*.png
+.env

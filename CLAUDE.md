@@ -10,6 +10,8 @@ Paket pembelajaran bahasa Arab klasik berjenjang (Level 1–5) untuk Muslim Indo
 - **Workbook** — markdown → PDF B5 (pipeline sama)
 - **Slides** — HTML + vanilla CSS/JS (no framework)
 
+Tambahan untuk sebagian pelajaran: **video animasi** bernarasi (Python + cairo + ffmpeg via Docker). Detail: `video/README.md`.
+
 Penerbit: **Cahaya Tauhid**. Lisensi: **CC BY-SA 4.0**.
 
 ## Audience dan Tone
@@ -56,6 +58,11 @@ slides/pelajaran-NN/index.html      → buka di browser, pakai _template/
 slides/_template/                    → style.css + script.js (shared)
 slides/logo.svg                      → copy logo untuk akses dari frontpage/template
 audio/                               → ceramah YouTube clips (ditambah belakangan)
+video/pelajaran-NN/index.py          → adegan video; render ke index.mp4 via Makefile (mp4 tidak masuk git)
+video/pelajaran-NN/narasi.md         → teks narasi + waktu mulai tiap ucapan
+video/pelajaran-NN/suara/            → narr.flac + maps.json (satu pasangan) + takes/
+video/_template/                     → kode bersama (gambar, waktu, suara, render) + font + logo
+_build/video/                        → Dockerfile + requirements.txt video; models/ tidak masuk git
 assets/logo/                         → master logo Cahaya Tauhid + varian (warna/monokrom/transparan/SVG)
 assets/logo/sumber/                  → file editable (.ai, .pdf master)
 assets/logo/cahaya-tauhid-watermark.png → PNG alpha 6% untuk watermark PDF
@@ -120,6 +127,14 @@ Slide:
 open slides/pelajaran-01/index.html
 ```
 
+Video (image terpisah dari image PDF):
+
+```bash
+make video-image                            # one-time
+make video/pelajaran-06/index.mp4           # dari suara yang tersimpan
+make suara-pelajaran-06                     # buat ulang suara; perlu model, hasil berbeda tiap kali
+```
+
 ## What Claude Should NOT Do
 
 - Jangan ganti backbone matn klasik tanpa konfirmasi user
@@ -129,6 +144,8 @@ open slides/pelajaran-01/index.html
 - Jangan ubah palette warna brand (navy `#203543` + gold `#D18C1C`, diadopsi dari logo Cahaya Tauhid di `assets/logo/`)
 - Jangan ubah ukuran kertas (B5 untuk per-pelajaran printable, A4 untuk docs)
 - Jangan modifikasi `assets/logo/` --- itu aset master dari designer; logo dianggap final
+- Jangan jalankan `make suara-...` tanpa diminta --- perintah itu mengganti `suara/narr.flac` dan `maps.json` yang sedang ditinjau pengajar
+- Jangan terbitkan video sebelum disetujui pengajar (status per pelajaran di `video/README.md`)
 - Workbook bukan "PR" --- istilahnya "panduan praktik kesadaran" untuk ibadah/aktivitas rutin
 
 ## Git Workflow

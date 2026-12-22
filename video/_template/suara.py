@@ -1,0 +1,230 @@
+"""Membuat suara narasi dan jam adegan dari narasi.md.
+
+  python video/_template/suara.py video/pelajaran-06
+      menulis suara/narr.flac dan suara/maps.json
+
+Hasil mesin suara berbeda di setiap pembuatan. Sesudah perintah ini dijalankan,
+suara/narr.flac dan suara/maps.json berganti sebagai satu pasangan, dan video
+harus dibuat ulang.
+
+Tiap ucapan dibuat beberapa kali, lalu didengarkan kembali oleh mesin pengenal
+suara. Yang paling mirip dengan teksnya diambil. Kalau tidak ada yang mencapai
+nilai minimal, pembuatan berhenti dengan pesan kesalahan.
+"""
+import difflib
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import sherpa_onnx
+import soundfile as sf
+
+from gambar import FPS
+from waktu import load_scenes, read_narration, scene_clock
+
+MODELS = Path(__file__).resolve().parents[2] / '_build/video/models'
+TTS_DIR = MODELS / 'sherpa-onnx-supertonic-3-tts-int8-2026-05-11'
+ASR_DIR = MODELS / 'sherpa-onnx-whisper-turbo'
+
+VOICE = 7  # nomor suara pada model Supertonic 3
+
+# Nilai kemiripan minimal (0..1) antara yang terdengar dan yang seharusnya.
+MIN_SCORE = {'kalimat': .85, 'istilah': .85, 'ucapan': .80}
+
+_tts = None
+_asr = {}
+
+
+def tts():
+    global _tts
+    if _tts is None:
+        if not TTS_DIR.is_dir():
+            raise SystemExit(f'model suara tidak ada di {TTS_DIR}; lihat video/README.md')
+        d = str(TTS_DIR) + '/'
+        _tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
+            supertonic=sherpa_onnx.OfflineTtsSupertonicModelConfig(
+                duration_predictor=d + 'duration_predictor.int8.onnx',
+                text_encoder=d + 'text_encoder.int8.onnx',
+                vector_estimator=d + 'vector_estimator.int8.onnx',
+                vocoder=d + 'vocoder.int8.onnx',
+                tts_json=d + 'tts.json',
+                unicode_indexer=d + 'unicode_indexer.bin',
+                voice_style=d + 'voice.bin'),
+            num_threads=2)))
+    return _tts
+
+
+def sample_rate():
+    return tts().sample_rate
+
+
+def say(text, lang, speed):
+    """Ucapkan teks dengan mesin suara. lang: 'id' atau 'ar'."""
+    g = sherpa_onnx.GenerationConfig()
+    g.sid = VOICE
+    g.speed = speed
+    g.num_steps = 16
+    g.extra = {'lang': lang}
+    return np.array(tts().generate(text, g).samples, dtype=np.float32)
+
+
+def hear(x, lang):
+    """Tulisan yang dikenali mesin pengenal suara dari suara x."""
+    if lang not in _asr:
+        if not ASR_DIR.is_dir():
+            raise SystemExit(f'model pengenal suara tidak ada di {ASR_DIR}; lihat video/README.md')
+        a = str(ASR_DIR) + '/turbo-'
+        _asr[lang] = sherpa_onnx.OfflineRecognizer.from_whisper(
+            encoder=a + 'encoder.int8.onnx', decoder=a + 'decoder.int8.onnx', tokens=a + 'tokens.txt',
+            language=lang, num_threads=2, tail_paddings=800)
+    sr = sample_rate()
+    st = _asr[lang].create_stream()
+    st.accept_waveform(sr, np.concatenate([np.zeros(sr // 4, np.float32), x, np.zeros(sr // 2, np.float32)]))
+    _asr[lang].decode_stream(st)
+    return st.result.text
+
+
+def similar(a, b):
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+
+def latin(t):
+    """Huruf Latin saja, dengan ejaan yang disamakan (dh = d, ei/ey/ay = ai)."""
+    t = t.lower().replace('dh', 'd').replace('ei', 'ai').replace('ey', 'ai').replace('ay', 'ai')
+    return re.sub('[^a-z]', '', t)
+
+
+def arabic(t):
+    """Huruf Arab saja, tanpa harakat; hamzah di atas/bawah alif disamakan dengan alif."""
+    return re.sub('[^\u0621-\u064a]', '', t).replace('أ', 'ا').replace('إ', 'ا')
+
+
+def words(t):
+    return re.sub('[^a-z ]', '', t.lower())
+
+
+def require(kind, label, best, heard):
+    if best is None or best[0] < MIN_SCORE[kind]:
+        raise SystemExit(f'{kind} "{label}": tidak ada hasil dengan nilai minimal {MIN_SCORE[kind]}. '
+                         f'Terdengar: {heard}')
+    print(kind, round(best[0], 2), '|', label, '|', best[1], flush=True)
+    return best[2]
+
+
+def make_sentence(key, take):
+    """Kalimat Arab: tiap ejaan dicoba 4 kali; akhir kalimat harus terdengar tepat."""
+    best = None
+    heard = []
+    for spelling in take.spellings:
+        for _ in range(4):
+            x = say(spelling + '.', 'ar', .88)
+            h = hear(x, 'id')
+            heard.append(h)
+            score = similar(latin(h), take.expect)
+            if latin(h).endswith(take.expect[-2:]) and (best is None or score > best[0]):
+                best = (score, h, x)
+    return require('kalimat', key, best, heard)
+
+
+def make_term(key, take):
+    """Istilah Arab: dicoba sampai 6 kali, berhenti begitu terdengar tepat."""
+    if len(take.spellings) != 1:
+        raise SystemExit(f'istilah "{key}" harus punya tepat satu ejaan')
+    best = None
+    heard = []
+    for _ in range(6):
+        x = say(take.spellings[0] + '.', 'ar', .92)
+        h = hear(x, 'ar')
+        heard.append(h)
+        score = similar(arabic(h), take.expect)
+        if best is None or score > best[0]:
+            best = (score, h, x)
+        if score > .99:
+            break
+    return require('istilah', key, best, heard)
+
+
+def make_line(text):
+    """Ucapan bahasa Indonesia: dicoba sampai 3 kali."""
+    best = None
+    heard = []
+    for _ in range(3):
+        x = say(text, 'id', .97)
+        h = hear(x, 'id')
+        heard.append(h)
+        score = similar(words(h), words(text))
+        if best is None or score > best[0]:
+            best = (score, h, x)
+        if score > .97:
+            break
+    return require('ucapan', text, best, heard)
+
+
+def trim(x):
+    """Buang hening di awal dan akhir, redupkan ujungnya, samakan kekerasan suara."""
+    e = np.convolve(np.abs(x), np.ones(441) / 441, 'same')
+    i = np.where(e > .006)[0]
+    x = x[max(0, i[0] - 900):i[-1] + 3000].copy()
+    x[-1500:] *= np.linspace(1, 0, 1500)
+    return x / max(1e-6, np.sqrt((x[np.abs(x) > .01] ** 2).mean())) * .11
+
+
+def load_recording(path, sr):
+    x, file_sr = sf.read(str(path), dtype='float32')
+    if file_sr != sr:
+        raise SystemExit(f'{path}: {file_sr} Hz, mesin suara menggunakan {sr} Hz')
+    return x
+
+
+def build(lesson):
+    lesson = Path(lesson)
+    scenes = load_scenes(lesson)
+    takes, narration = read_narration(lesson / 'narasi.md')
+    if len(narration) != len(scenes):
+        raise SystemExit(f'narasi.md berisi {len(narration)} adegan, index.py berisi {len(scenes)}')
+    sr = sample_rate()
+
+    audio = {}
+    for kind, make in (('rekaman', None), ('kalimat', make_sentence), ('istilah', make_term)):
+        for key, take in takes.items():
+            if take.kind != kind:
+                continue
+            if kind == 'rekaman':
+                audio[key] = load_recording(lesson / f'suara/takes/{key}.flac', sr)
+            else:
+                audio[key] = make(key, take)
+
+    def part(kind, value):
+        if kind == 'pause':
+            return np.zeros(int(value * sr), np.float32)
+        if kind == 'take':
+            return trim(audio[value])
+        return trim(make_line(value))
+
+    maps = []
+    track = []
+    base = 0
+    for n, (scene, cues) in enumerate(zip(scenes, narration), 1):
+        spoken = [np.concatenate([part(*p) for p in parts]) for _, parts in cues]
+        frames, starts = scene_clock([c[0] for c in cues], [len(x) / sr for x in spoken],
+                                     scene.duration, scene.tail)
+        track += [(base + r, x) for r, x in zip(starts, spoken)]
+        maps.append(frames)
+        print('adegan', n, round(len(frames) / FPS, 1), 'detik', flush=True)
+        base += len(frames) / FPS
+
+    out = np.zeros(int(base * sr) + sr // 10, np.float32)
+    for t, x in track:
+        i = int(t * sr)
+        out[i:i + len(x)] += x[:len(out) - i]
+    sf.write(str(lesson / 'suara/narr.flac'), out[:int(base * sr)], sr, subtype='PCM_16')
+    (lesson / 'suara/maps.json').write_text(json.dumps(maps))
+    print('total', round(base, 2), 'detik')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    build(sys.argv[1])

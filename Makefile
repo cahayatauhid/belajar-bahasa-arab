@@ -1,4 +1,4 @@
-.PHONY: textbook workbook slides docs docker-image test clean all level-1 level-1-textbook level-1-workbook
+.PHONY: textbook workbook slides docs docker-image video-image test clean all level-1 level-1-textbook level-1-workbook
 
 DOCKER_IMG = cahaya-tauhid-build
 DOCKER_RUN = docker run --rm -v "$(CURDIR):/data" $(DOCKER_IMG)
@@ -35,6 +35,23 @@ slides:
 
 docker-image:
 	docker build -t $(DOCKER_IMG) .
+
+VIDEO_IMG = cahaya-tauhid-video
+
+video-image:
+	docker build -t $(VIDEO_IMG) _build/video
+
+VIDEO_RUN = docker run --rm -v "$(CURDIR):/data" $(VIDEO_IMG)
+VIDEO_CODE = $(wildcard video/_template/*.py)
+
+# Video per pelajaran, dari suara dan jam adegan yang tersimpan di suara/
+video/%/index.mp4: video/%/index.py video/%/suara/narr.flac video/%/suara/maps.json $(VIDEO_CODE)
+	$(VIDEO_RUN) python video/_template/render.py video/$* video
+
+# Buat ulang suara narasi; hasilnya berbeda di setiap pembuatan.
+# Contoh: make suara-pelajaran-06
+suara-%:
+	$(VIDEO_RUN) python video/_template/suara.py video/$*
 
 test: docker-image textbook/pelajaran-01/index.pdf
 	@echo "Test build complete: textbook/pelajaran-01/index.pdf"
