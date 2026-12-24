@@ -58,9 +58,9 @@ slides/pelajaran-NN/index.html      → buka di browser, pakai _template/
 slides/_template/                    → style.css + script.js (shared)
 slides/logo.svg                      → copy logo untuk akses dari frontpage/template
 audio/                               → ceramah YouTube clips (ditambah belakangan)
-video/pelajaran-NN/index.py          → adegan video; render ke index.mp4 via Makefile (mp4 tidak masuk git)
-video/pelajaran-NN/narasi.md         → teks narasi + waktu mulai tiap ucapan
-video/pelajaran-NN/suara/            → narr.flac + maps.json (satu pasangan) + takes/
+video/KODE-nama/index.py          → adegan video; render ke index.mp4 via Makefile (mp4 tidak masuk git)
+video/KODE-nama/narasi.md         → teks narasi + waktu mulai tiap ucapan
+video/KODE-nama/suara/            → narr.flac + maps.json (satu pasangan) + takes/
 video/_template/                     → kode bersama (gambar, waktu, suara, render) + font + logo
 _build/video/                        → Dockerfile + requirements.txt video; models/ tidak masuk git
 assets/logo/                         → master logo Cahaya Tauhid + varian (warna/monokrom/transparan/SVG)
@@ -131,8 +131,8 @@ Video (image terpisah dari image PDF):
 
 ```bash
 make video-image                            # one-time
-make video/pelajaran-06/index.mp4           # dari suara yang tersimpan
-make suara-pelajaran-06                     # buat ulang suara; perlu model, hasil berbeda tiap kali
+make video/06a-irab/index.mp4           # dari suara yang tersimpan
+make suara-06a-irab                     # buat ulang suara; perlu model, hasil berbeda tiap kali
 ```
 
 ## What Claude Should NOT Do

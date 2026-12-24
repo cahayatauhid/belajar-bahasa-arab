@@ -23,7 +23,7 @@ Lima matn klasik sebagai referensi utama pelajaran:
 - `textbook/pelajaran-NN/` — buku teks (markdown → PDF B5 via pandoc + xelatex)
 - `workbook/pelajaran-NN/` — panduan praktik kesadaran selama ibadah/aktivitas rutin (markdown → PDF B5)
 - `slides/pelajaran-NN/` — slide presentasi pengajar (HTML + vanilla CSS/JS)
-- `video/pelajaran-NN/` — video animasi bernarasi untuk sebagian pelajaran (Python + cairo + ffmpeg); lihat [`video/README.md`](video/README.md)
+- `video/KODE-nama/` — video animasi bernarasi untuk sebagian pelajaran (Python + cairo + ffmpeg); lihat [`video/README.md`](video/README.md)
 - `audio/` — placeholder; rekaman ceramah ulama dari YouTube ditambah pada level lanjutan
 
 ## Status Level 1 (Pondasi: Peta Gramatikal Lengkap)
@@ -73,7 +73,7 @@ Video animasi menggunakan image Docker tersendiri:
 
 ```bash
 make video-image                       # one-time setup
-make video/pelajaran-06/index.mp4      # hasil tidak masuk git
+make video/06a-irab/index.mp4      # hasil tidak masuk git
 ```
 
 Slide langsung dibuka di browser, baik secara lokal maupun via GitHub Pages:
@@ -112,6 +112,6 @@ Navigasi slide: arrow keys (←/→), spasi, PageUp/PageDown, atau tombol next/p
 ├── slides/logo.svg                   copy logo untuk akses dari frontpage/template
 ├── audio/                            placeholder untuk rekaman ceramah
 ├── video/_template/                  kode bersama, font, dan logo untuk video
-├── video/pelajaran-NN/               adegan, narasi, dan suara video per pelajaran
+├── video/KODE-nama/               adegan, narasi, dan suara video per pelajaran
 └── .github/workflows/pages.yml       auto-deploy ke GitHub Pages
 ```

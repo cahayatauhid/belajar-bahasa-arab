@@ -20,6 +20,7 @@ _build/cache/
 
 # Video: model suara, hasil render, kunci layanan
 _build/video/models/
+_build/video/cache/
 video/**/*.mp4
 video/**/*.wav
 video/**/gambar-*.png

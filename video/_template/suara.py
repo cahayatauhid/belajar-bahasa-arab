@@ -1,6 +1,6 @@
 """Membuat suara narasi dan jam adegan dari narasi.md.
 
-  python video/_template/suara.py video/pelajaran-06
+  python video/_template/suara.py video/06a-irab
       menulis suara/narr.flac dan suara/maps.json
 
 Hasil mesin suara berbeda di setiap pembuatan. Sesudah perintah ini dijalankan,
@@ -12,6 +12,7 @@ suara. Yang paling mirip dengan teksnya diambil. Kalau tidak ada yang mencapai
 nilai minimal, pembuatan berhenti dengan pesan kesalahan.
 """
 import difflib
+import hashlib
 import json
 import re
 import sys
@@ -22,11 +23,14 @@ import sherpa_onnx
 import soundfile as sf
 
 from gambar import FPS
-from waktu import load_scenes, read_narration, scene_clock
+from waktu import load_lesson, phrases, read_narration, scene_clock
 
 MODELS = Path(__file__).resolve().parents[2] / '_build/video/models'
 TTS_DIR = MODELS / 'sherpa-onnx-supertonic-3-tts-int8-2026-05-11'
 ASR_DIR = MODELS / 'sherpa-onnx-whisper-turbo'
+# Ucapan yang sudah lolos disimpan di sini, agar perubahan satu baris narasi
+# tidak mengubah suara baris lain. Hapus foldernya untuk membuat ulang semuanya.
+CACHE = MODELS.parent / 'cache'
 
 VOICE = 7  # nomor suara pada model Supertonic 3
 
@@ -97,12 +101,13 @@ def latin(t):
 
 
 def arabic(t):
-    """Huruf Arab saja, tanpa harakat; hamzah di atas/bawah alif disamakan dengan alif."""
-    return re.sub('[^\u0621-\u064a]', '', t).replace('أ', 'ا').replace('إ', 'ا')
+    """Huruf Arab saja, tanpa harakat; ejaan yang berbunyi sama disamakan."""
+    t = re.sub('[^\u0621-\u064a]', '', t)
+    return t.replace('أ', 'ا').replace('إ', 'ا').replace('ة', 'ه')
 
 
 def words(t):
-    return re.sub('[^a-z ]', '', t.lower())
+    return re.sub('[^a-z0-9 ]', '', t.lower())
 
 
 def require(kind, label, best, heard):
@@ -111,6 +116,18 @@ def require(kind, label, best, heard):
                          f'Terdengar: {heard}')
     print(kind, round(best[0], 2), '|', label, '|', best[1], flush=True)
     return best[2]
+
+
+def cached(kind, text, make):
+    """Ambil ucapan dari simpanan; kalau belum ada, buat lalu simpan."""
+    name = hashlib.sha1(f'{kind}|{VOICE}|{text}'.encode()).hexdigest()
+    path = CACHE / f'{name}.npy'
+    if path.exists():
+        return np.load(path)
+    x = make()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    np.save(path, x)
+    return x
 
 
 def make_sentence(key, take):
@@ -138,7 +155,7 @@ def make_term(key, take):
         x = say(take.spellings[0] + '.', 'ar', .92)
         h = hear(x, 'ar')
         heard.append(h)
-        score = similar(arabic(h), take.expect)
+        score = similar(arabic(h), arabic(take.expect))
         if best is None or score > best[0]:
             best = (score, h, x)
         if score > .99:
@@ -146,15 +163,19 @@ def make_term(key, take):
     return require('istilah', key, best, heard)
 
 
-def make_line(text):
-    """Ucapan bahasa Indonesia: dicoba sampai 3 kali."""
+def make_line(text, shown):
+    """Ucapan bahasa Indonesia: dicoba sampai 3 kali.
+
+    shown: tulisan di layar. Pengenal suara menulis bilangan dengan angka, jadi
+    hasilnya dibandingkan dengan teks yang dibacakan dan dengan tulisan di layar.
+    """
     best = None
     heard = []
     for _ in range(3):
         x = say(text, 'id', .97)
         h = hear(x, 'id')
         heard.append(h)
-        score = similar(words(h), words(text))
+        score = max(similar(words(h), words(text)), similar(words(h), words(shown)))
         if best is None or score > best[0]:
             best = (score, h, x)
         if score > .97:
@@ -180,8 +201,8 @@ def load_recording(path, sr):
 
 def build(lesson):
     lesson = Path(lesson)
-    scenes = load_scenes(lesson)
-    takes, narration = read_narration(lesson / 'narasi.md')
+    scenes = load_lesson(lesson).SCENES
+    takes, narration, mode = read_narration(lesson / 'narasi.md')
     if len(narration) != len(scenes):
         raise SystemExit(f'narasi.md berisi {len(narration)} adegan, index.py berisi {len(scenes)}')
     sr = sample_rate()
@@ -194,34 +215,74 @@ def build(lesson):
             if kind == 'rekaman':
                 audio[key] = load_recording(lesson / f'suara/takes/{key}.flac', sr)
             else:
-                audio[key] = make(key, take)
+                text = ' / '.join(take.spellings) + ' = ' + take.expect
+                audio[key] = cached(kind, text, lambda: make(key, take))
 
-    def part(kind, value):
-        if kind == 'pause':
-            return np.zeros(int(value * sr), np.float32)
-        if kind == 'take':
-            return trim(audio[value])
-        return trim(make_line(value))
+    def sound(part):
+        if part[0] == 'pause':
+            return np.zeros(int(part[1] * sr), np.float32)
+        if part[0] == 'take':
+            return trim(audio[part[1]])
+        return trim(cached('ucapan', part[1], lambda: make_line(part[1], part[2].replace('*', ''))))
 
+    if mode == 'berjam':
+        maps, out = build_clocked(scenes, narration, sound, sr)
+    else:
+        maps, out = build_flowing(narration, takes, sound, sr)
+    sf.write(str(lesson / 'suara/narr.flac'), out, sr, subtype='PCM_16')
+    (lesson / 'suara/maps.json').write_text(json.dumps(maps, ensure_ascii=False))
+    print('total', round(len(out) / sr, 2), 'detik')
+
+
+def build_clocked(scenes, narration, sound, sr):
+    """Berjam: maps = waktu adegan untuk tiap frame, per adegan."""
     maps = []
     track = []
     base = 0
     for n, (scene, cues) in enumerate(zip(scenes, narration), 1):
-        spoken = [np.concatenate([part(*p) for p in parts]) for _, parts in cues]
+        spoken = [np.concatenate([sound(p) for p in parts]) for _, parts in cues]
         frames, starts = scene_clock([c[0] for c in cues], [len(x) / sr for x in spoken],
                                      scene.duration, scene.tail)
         track += [(base + r, x) for r, x in zip(starts, spoken)]
         maps.append(frames)
         print('adegan', n, round(len(frames) / FPS, 1), 'detik', flush=True)
         base += len(frames) / FPS
-
     out = np.zeros(int(base * sr) + sr // 10, np.float32)
     for t, x in track:
         i = int(t * sr)
         out[i:i + len(x)] += x[:len(out) - i]
-    sf.write(str(lesson / 'suara/narr.flac'), out[:int(base * sr)], sr, subtype='PCM_16')
-    (lesson / 'suara/maps.json').write_text(json.dumps(maps))
-    print('total', round(base, 2), 'detik')
+    return maps, out[:int(base * sr)]
+
+
+def build_flowing(narration, takes, sound, sr):
+    """Mengalir: ucapan disambung; maps mencatat waktu tiap ucapan dan tiap potongan teks layar."""
+    data = []
+    pieces = []
+    for n, cues in enumerate(narration, 1):
+        t = 0.0
+        named = {}
+        captions = []
+        for name, parts in cues:
+            start = t
+            for part in parts:
+                x = sound(part)
+                length = len(x) / sr
+                if part[0] == 'take':
+                    captions.append({'a': round(t, 3), 'b': round(t + length, 3), 'ar': takes[part[1]].spellings[0]})
+                elif part[0] == 'say':
+                    chunks = phrases(part[2])
+                    total = sum(w for w, _ in chunks)
+                    at = t
+                    for weight, chunk in chunks:
+                        share = length * weight / total
+                        captions.append({'a': round(at, 3), 'b': round(at + share, 3), 'words': chunk})
+                        at += share
+                pieces.append(x)
+                t += length
+            named[name] = [round(start, 3), round(t, 3)]
+        data.append({'duration': round(t, 3), 'cues': named, 'captions': captions})
+        print('adegan', n, round(t, 1), 'detik', flush=True)
+    return {'mode': 'mengalir', 'scenes': data}, np.concatenate(pieces)
 
 
 if __name__ == '__main__':

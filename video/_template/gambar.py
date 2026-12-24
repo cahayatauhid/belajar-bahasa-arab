@@ -12,7 +12,7 @@ import uharfbuzz as hb
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
-W, H, FPS = 1920, 1080, 30
+W, H, FPS = 1920, 1080, 30  # W, H: ukuran video mendatar; video tegak memakai tegak.py
 
 # Palette brand Cahaya Tauhid
 BG = (0xFD / 255, 0xFB / 255, 0xF6 / 255)
@@ -295,11 +295,76 @@ def centre(L, x, y, sz):
     return x + (min(xs) + max(xs)) / 2 * k, y - (min(ys) + max(ys)) / 2 * k
 
 
-def frame(scene, t):
-    """Gambar satu frame adegan pada detik t (waktu adegan)."""
-    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+SHORT_MARKS = '\u064e\u064f\u0650\u0652'  # fathah, dhammah, kasrah, sukun
+
+
+def sign_of(t, n):
+    """Indeks huruf penanda pada kata ke-n (dari 0) dalam kalimat t.
+
+    Penanda = tanwin beserta huruf sesudahnya, atau harakat terakhir kata.
+    """
+    parts = t.split(' ')
+    start = sum(len(p) + 1 for p in parts[:n])
+    w = parts[n]
+    tanwin = [i for i, ch in enumerate(w) if ch in TANWIN]
+    if tanwin:
+        return set(range(start + tanwin[0], start + len(w)))
+    if w[-1] in SHORT_MARKS:
+        return {start + len(w) - 1}
+    raise ValueError(f'kata "{w}" tidak berakhir dengan harakat')
+
+
+def ar_line(c, t, x, y, sz, al=1, gold=(), col=NAVY):
+    """Kalimat Arab utuh, ditengahkan di x. gold: indeks huruf yang berwarna emas."""
+    gs, w = AR.shape(t)
+    k = sz / AR.upm
+    x0 = x - w * k / 2
+    for g, gx, gy, cl in gs:
+        glyph(c, AR, g, x0 + gx * k, y - gy * k, sz, GOLD if cl in gold else col, al)
+
+
+def ar_width(t, sz):
+    return AR.shape(t)[1] * sz / AR.upm
+
+
+def ar_words(c, t, x, y, sz, inks):
+    """Kalimat Arab ditengahkan di x, dengan warna per kata.
+
+    inks: satu (warna, alpha) untuk tiap kata, urut dari kata pertama.
+    """
+    gs, w = AR.shape(t)
+    k = sz / AR.upm
+    x0 = x - w * k / 2
+    for g, gx, gy, cl in gs:
+        if t[cl] == ' ':
+            continue
+        col, al = inks[t.count(' ', 0, cl)]
+        glyph(c, AR, g, x0 + gx * k, y - gy * k, sz, col, al)
+
+
+def ar_paint(c, t, x, y, sz, ink):
+    """Kalimat Arab ditengahkan di x. ink(nomor kata, indeks huruf) -> (warna, alpha)."""
+    gs, w = AR.shape(t)
+    k = sz / AR.upm
+    x0 = x - w * k / 2
+    for g, gx, gy, cl in gs:
+        if t[cl] == ' ':
+            continue
+        col, al = ink(t.count(' ', 0, cl), cl)
+        glyph(c, AR, g, x0 + gx * k, y - gy * k, sz, col, al)
+
+
+def canvas(size):
+    """Kanvas kosong berwarna latar. size: (lebar, tinggi)."""
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, *size)
     c = cairo.Context(s)
     c.set_source_rgb(*BG)
     c.paint()
+    return s, c
+
+
+def frame(scene, t, size):
+    """Gambar satu frame adegan berjam (Scene) pada detik t (waktu adegan)."""
+    s, c = canvas(size)
     scene.draw(c, t, scene.duration)
     return s

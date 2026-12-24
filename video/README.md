@@ -1,12 +1,14 @@
 # Video Animasi per Pelajaran
 
-Video pendek bernarasi untuk satu pelajaran. Gambar dibuat dengan kode Python (cairo), suara dibuat dengan mesin suara, lalu keduanya digabung dengan ffmpeg.
+Video pendek bernarasi. Tiap folder `video/KODE-nama/` adalah satu video; kode dan daftar lengkapnya ada di `docs/rencana-video.md`. Gambar dibuat dengan kode Python (cairo), suara dibuat dengan mesin suara, lalu keduanya digabung dengan ffmpeg.
 
 ## Status
 
-| Pelajaran | Status |
-|-----------|--------|
-| 6 (I'rab) | Draf 1 menit 58 detik. Menunggu tinjauan pengajar. Belum disetujui untuk terbit. |
+| Video | Status |
+|-------|--------|
+| `06a-irab` | Mendatar, 1 menit 58 detik. Diterima pengajar (24 Desember 2026). Belum diterbitkan. |
+| `01a-peta-level-1` | Tegak, 43 detik. Draf, menunggu tinjauan pengajar. |
+| `01b-mengapa-belajar` | Tegak, 41 detik. Draf, menunggu tinjauan pengajar. |
 
 ## Isi Folder
 
@@ -15,11 +17,12 @@ video/_template/gambar.py      font, teks Latin dan Arab, bentuk dasar, gerak
 video/_template/waktu.py       pembaca narasi.md dan jam adegan
 video/_template/suara.py       mesin suara, pemilihan hasil, penggabungan suara
 video/_template/render.py      gambar uji dan video
+video/_template/tegak.py       tata letak video tegak: teks layar, kartu penutup
 video/_template/fonts/         Amiri Quran dan Crimson Pro (lisensi: fonts/LISENSI.md)
 video/_template/logo.png       potongan dari assets/logo/cahaya-tauhid-warna-transparan.png
-video/pelajaran-NN/index.py    adegan: apa yang bergerak, dan kapan
-video/pelajaran-NN/narasi.md   teks narasi dan waktu mulai tiap ucapan
-video/pelajaran-NN/suara/      narr.flac, maps.json, takes/*.flac
+video/KODE-nama/index.py    adegan: apa yang bergerak, dan kapan
+video/KODE-nama/narasi.md   teks narasi dan waktu mulai tiap ucapan
+video/KODE-nama/suara/      narr.flac, maps.json, takes/*.flac
 _build/video/                  Dockerfile, requirements.txt, models/ (tidak masuk git)
 ```
 
@@ -31,18 +34,18 @@ Prasyarat: Docker.
 
 ```bash
 make video-image                       # sekali saja
-make video/pelajaran-06/index.mp4      # video dari suara yang tersimpan
-make suara-pelajaran-06                # buat ulang suara; perlu model
+make video/06a-irab/index.mp4      # video dari suara yang tersimpan
+make suara-06a-irab                # buat ulang suara; perlu model
 ```
 
 Gambar uji, tiap argumen berbentuk adegan:detik:
 
 ```bash
 docker run --rm -v "$PWD:/data" cahaya-tauhid-video \
-  python video/_template/render.py video/pelajaran-06 gambar 3:17 4:6.5
+  python video/_template/render.py video/06a-irab gambar 3:17 4:6.5
 ```
 
-Hasilnya `video/pelajaran-06/gambar-3-17.png`, tidak masuk git.
+Hasilnya `video/06a-irab/gambar-3-17.png`, tidak masuk git.
 
 Model suara (sekitar 1,2 GB) hanya diperlukan oleh `make suara-...`:
 
@@ -58,15 +61,21 @@ done
 
 **Teks Arab.** HarfBuzz menyusun tiap kata dan mengembalikan _glyph_ satu per satu. Dengan begitu harakat akhir bisa diberi warna emas dan digerakkan sendiri. Fungsi `word()` membagi kata menjadi huruf dasar, penanda (tanwin beserta alifnya), dan wawu.
 
-**Jam adegan.** Tiap adegan punya waktu sendiri, mulai dari 0. Tiap ucapan di `narasi.md` punya waktu mulai. Kalau ucapan sebelumnya belum selesai ketika waktu mulai berikutnya tiba, jam adegan berhenti sampai suara selesai. `maps.json` menyimpan waktu adegan untuk setiap _frame_ video.
+Ada dua cara mengatur waktu. Cara yang berlaku ditentukan oleh bentuk baris ucapan di `narasi.md`.
 
-**Akibatnya:**
+**Mengalir** (`- [nama] teks`), untuk video pendek tegak. Ucapan disambung tanpa henti dan gambar mengikuti suara. Tiap ucapan punya nama; fungsi adegan di `index.py` menanyakan kapan ucapan itu mulai (`K.s('nama')`) dan selesai (`K.e('nama')`). Teks layar dipecah menjadi potongan dua sampai empat kata dan tampil seiring dengan suara; `*kata*` berwarna emas; `{34|tiga puluh empat}` menampilkan "34" dan membacakan "tiga puluh empat". `maps.json` menyimpan waktu tiap ucapan dan tiap potongan teks.
+
+**Berjam** (`- [4.1] teks`), untuk video panjang bertempo tenang seperti `06a-irab`. Tiap adegan punya waktu sendiri, mulai dari 0. Tiap ucapan di `narasi.md` punya waktu mulai. Kalau ucapan sebelumnya belum selesai ketika waktu mulai berikutnya tiba, jam adegan berhenti sampai suara selesai. `maps.json` menyimpan waktu adegan untuk setiap _frame_ video.
+
+**Akibatnya, pada cara berjam:**
 
 - `narr.flac` dan `maps.json` adalah satu pasangan. Keduanya selalu berganti bersamaan.
 - Waktu mulai ucapan sebaiknya jatuh pada saat tidak ada yang sedang bergerak atau memudar, sebab gambar bisa berhenti di titik itu.
 - Angka detik di `index.py` dan waktu mulai di `narasi.md` dicocokkan dengan tangan. Durasi adegan hanya ditulis di `SCENES` pada `index.py`.
 
 **Pemilihan suara.** Tiap ucapan dibuat beberapa kali, lalu didengarkan kembali oleh mesin pengenal suara. Hasil yang paling mirip dengan teksnya diambil. Kalau tidak ada hasil yang mencapai nilai minimal (`MIN_SCORE` di `suara.py`), pembuatan berhenti dengan pesan kesalahan. Pengenal suara hanya penyaring: pelafalan tetap harus diperiksa dengan telinga.
+
+Ucapan yang lolos disimpan di `_build/video/cache/` (tidak masuk git). Karena itu, perubahan satu baris narasi hanya membuat ulang baris tersebut. Untuk membuat ulang semua suara, hapus folder itu.
 
 ## Catatan Pelafalan dan Tampilan
 
@@ -79,4 +88,4 @@ done
 
 Suara: Supertonic 3 melalui sherpa-onnx, suara nomor 7. Pengenal suara: Whisper turbo melalui sherpa-onnx.
 
-Lisensi bobot model Supertonic 3 perlu dipastikan sebelum video diterbitkan. Arsip model memuat file lisensi MIT, tetapi sumber lain mencantumkan BigScience Open RAIL-M.
+Arsip model memuat file lisensi MIT (Supertone Inc.). Beberapa salinan model di Hugging Face mencantumkan BigScience Open RAIL-M untuk bobotnya; halaman resmi Supertone belum diperiksa langsung. Kedua lisensi mengizinkan penggunaan suara hasil model. Open RAIL-M menambahkan larangan penggunaan tertentu, antara lain menyebarkan hasil mesin tanpa menyebutkan bahwa itu buatan mesin. Karena itu setiap video mencantumkan keterangan bahwa suaranya dibuat dengan mesin suara.

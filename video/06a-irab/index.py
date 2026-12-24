@@ -13,6 +13,8 @@ ZUN, ZAN, BZIN = 'زَيْدٌ', 'زَيْدًا', 'بِزَيْدٍ'
 AAN, AUN = 'عَمْرًا', 'عَمْرٌو'
 DH = 'ضَرَبَ'
 
+SIZE = (1920, 1080)
+
 SZ = 240   # ukuran kata Arab
 YB = 570   # garis dasar kata Arab di adegan kalimat
 X_ = [1470, 960, 440]  # tiga posisi kata, dari kanan ke kiri

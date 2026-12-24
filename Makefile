@@ -49,7 +49,7 @@ video/%/index.mp4: video/%/index.py video/%/suara/narr.flac video/%/suara/maps.j
 	$(VIDEO_RUN) python video/_template/render.py video/$* video
 
 # Buat ulang suara narasi; hasilnya berbeda di setiap pembuatan.
-# Contoh: make suara-pelajaran-06
+# Contoh: make suara-06a-irab
 suara-%:
 	$(VIDEO_RUN) python video/_template/suara.py video/$*
 
