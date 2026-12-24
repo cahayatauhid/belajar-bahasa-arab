@@ -178,7 +178,7 @@ def quiz(c, t, ask, reveal, options, correct, y=820, out=None, arabic=False):
         ink = mix(NAVY, BG, shown) if right else NAVY
         la = a * lerp(1, 1 if right else .45, shown)
         if arabic:
-            ar(c, label, oy + 100, 96, la, limit=640, col=ink)
+            ar(c, label, oy + 100, 96, la, x=490, limit=620, col=ink)
         else:
             latin(c, label, oy + 96, 62, la, ink, BD, limit=640)
         if right:
@@ -245,3 +245,147 @@ def unequal(c, x, y, al, size=80, col=GOLD):
     c.move_to(x - size * .2, y + size * .4)
     c.line_to(x + size * .2, y - size * .4)
     c.stroke()
+
+
+# ---- papan: adegan disusun dari daftar unsur ----
+#
+# Tiap unsur muncul pada waktu `at` dan (bila ada) menghilang pada `until`.
+# Bentuk waktu: angka = detik sejak awal adegan; 'nama' = awal ucapan itu;
+# ('nama', bagian) = bagian 0..1 dari ucapan; ('nama', bagian, tambahan detik).
+
+def edge(s, head=0, tail=0):
+    """Indeks huruf di awal (head huruf pertama) dan di akhir (tail huruf terakhir) kata s,
+    beserta harakatnya. Digunakan untuk mewarnai awalan dan akhiran."""
+    base = [i for i, ch in enumerate(s) if not ('\u064b' <= ch <= '\u0652' or ch == '\u0670')]
+    out = set()
+    if head:
+        out |= set(range(0, base[head] if head < len(base) else len(s)))
+    if tail:
+        out |= set(range(base[-tail], len(s)))
+    return out
+
+
+def when(K, at):
+    if isinstance(at, (int, float)):
+        return at
+    if isinstance(at, str):
+        return K.s(at)
+    return K.at(at[0], at[1]) + (at[2] if len(at) > 2 else 0)
+
+
+def _alpha(t, K, at, until, d=.3):
+    a = R(t, when(K, at), d)
+    if until is not None:
+        a *= 1 - R(t, when(K, until), d)
+    return a
+
+
+def board(*elements):
+    """Adegan yang terdiri atas unsur-unsur di bawah ini."""
+    def draw(c, t, K):
+        for e in elements:
+            e(c, t, K)
+    return draw
+
+
+def A(s, y, at=0, sz=150, gold=(), until=None, x=W / 2, limit=960, col=NAVY, words=(), head=0, tail=0):
+    """Kalimat Arab. gold: nomor kata yang penandanya emas. words: nomor kata yang seluruhnya emas.
+    head, tail: jumlah huruf awal dan akhir yang emas (untuk satu kata)."""
+    def e(c, t, K):
+        a = _alpha(t, K, at, until)
+        if a <= 0:
+            return
+        sets = set().union(*[sign_of(s, n) for n in gold]) if gold else set()
+        sets |= edge(s, head, tail)
+        ar(c, s, y, sz, a, x=x, limit=limit,
+           ink=lambda w, cl: (GOLD if cl in sets or w in words else col, a))
+    return e
+
+
+def L(s, y, at=0, sz=64, col=NAVY, until=None, x=W / 2, f=BD, limit=960):
+    """Teks Latin tebal."""
+    return lambda c, t, K: latin(c, s, y, sz, _alpha(t, K, at, until), col, f, x=x, limit=limit)
+
+
+def N(s, y, at=0, sz=42, col=MUTED, until=None, x=W / 2):
+    """Catatan miring."""
+    return lambda c, t, K: note(c, s, y, _alpha(t, K, at, until), sz, col, x=x)
+
+
+def Row(i, word, label, at=0, lit=None, until=None, y=720, pitch=165, sign=True, move=None, head=0, tail=0):
+    """Baris kata: kata Arab di kanan, keterangan di kiri.
+
+    lit: waktu keterangan berubah menjadi emas. move: (waktu, jumlah baris) untuk bergeser.
+    sign: True = penanda kata pertama emas; angka = penanda kata nomor itu; False = tanpa emas.
+    """
+    def e(c, t, K):
+        a = _alpha(t, K, at, until)
+        if a <= 0:
+            return
+        g = R(t, when(K, lit), .3) if lit is not None else 0
+        dy = pitch * move[1] * R(t, when(K, move[0]), .7) if move else 0
+        plain = sign is False or head or tail
+        ink = None if plain else signs(word, {0 if sign is True else sign: 1}, a)
+        if head or tail:
+            part = edge(word, head, tail)
+            ink = lambda w, cl: (GOLD if cl in part else NAVY, a)  # noqa: E731
+        word_rows(c, [(word, ink, label, mix(NAVY, GOLD, g), a, dy)], y + i * pitch, pitch)
+    return e
+
+
+def Chg(y, old, new, label, at=0, then=None, until=None, sign=True):
+    """Perubahan satu kata: bentuk lama di kanan, panah, bentuk baru di kiri."""
+    def e(c, t, K):
+        a = _alpha(t, K, at, until)
+        if a <= 0:
+            return
+        b = a * R(t, when(K, then if then is not None else at) + (.4 if then is None else 0), .4)
+        panel(c, 90, y, 900, 230, a, NAVY, .06)
+        fade = a * lerp(1, .45, b)
+        ar(c, old, y + 135, 110, fade, x=780, limit=300, ink=signs(old, {0: 1}, fade) if sign else None)
+        arrow(c, W / 2, y + 100, b, 90, left=True)
+        ar(c, new, y + 135, 110, b, x=300, limit=300, ink=signs(new, {0: 1}, b) if sign else None)
+        latin(c, label, y + 205, 38, a, MUTED, IT, limit=840)
+    return e
+
+
+def Box(y, h, title, sub=None, at=0, until=None, solid=False, arab=None, lit=None):
+    """Kartu berisi judul, keterangan, dan (bila ada) tulisan Arab di sisi kanan.
+
+    lit: (mulai, selesai) kartu menjadi navy penuh selama rentang itu.
+    """
+    def e(c, t, K):
+        a = _alpha(t, K, at, until)
+        if a <= 0:
+            return
+        on = 1 if solid else 0
+        if lit:
+            on = R(t, when(K, lit[0]), .3) * (1 - R(t, when(K, lit[1]), .3))
+        panel(c, 90, y, 900, h, a, NAVY, lerp(.06, 1, on))
+        cx = 140 if arab else W / 2
+        an = 0 if arab else .5
+        lim = 520 if arab else 820
+        ty = y + h / 2 + (0 if sub else 22)
+        latin(c, title, ty, min(84, h * .3), a, mix(NAVY, BG, on), BD, x=cx, limit=lim, an=an)
+        if sub:
+            latin(c, sub, ty + min(60, h * .22), min(46, h * .17), a, mix(MUTED, mix(BG, GOLD, .8), on), IT,
+                  x=cx, limit=lim, an=an)
+        if arab:
+            ar(c, arab, y + h / 2 + h * .14, min(120, h * .42), a, x=800, limit=320, col=mix(GOLD, GOLD, on))
+    return e
+
+
+def Q(options, correct, ask, reveal, y=760, out=None, arabic=False):
+    """Tebak dulu, lalu dibuka."""
+    return lambda c, t, K: quiz(c, t, when(K, ask), when(K, reveal), options, correct, y,
+                                when(K, out) if out is not None else None, arabic)
+
+
+def Big(s, y, at=0, sz=560, col=GOLD, until=None):
+    """Angka atau kata sangat besar."""
+    return lambda c, t, K: text(c, s, W / 2, y, sz, col, _alpha(t, K, at, until), BD)
+
+
+def End(next_title):
+    """Adegan penutup; memerlukan ucapan bernama 'next'."""
+    return lambda c, t, K: closing(c, t, 0, K.s('next'), next_title)

@@ -17,6 +17,18 @@ Video pendek bernarasi. Tiap folder `video/KODE-nama/` adalah satu video; kode d
 | `10a-aktif-pasif` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
 | `20a-idhafah` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
 | `30a-akar-wazan` | Tegak, 34 detik. Draf, menunggu tinjauan pengajar. |
+| `07a-empat-keadaan` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
+| `08a-mubtada-khabar` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
+| `09a-fail` | Tegak, 32 detik. Draf, menunggu tinjauan pengajar. |
+| `11a-kana-inna` | Tegak, 35 detik. Draf, menunggu tinjauan pengajar. |
+| `12a-tabi` | Tegak, 30 detik. Draf, menunggu tinjauan pengajar. |
+| `15a-hal` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
+| `19a-harf-jarr` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
+| `23a-keadaan-mudhari` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
+| `27a-dhamir-menempel` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
+| `29a-fiil-madhi` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
+| `29b-fiil-mudhari` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
+| `34a-satu-akar` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
 
 Untuk membuat suara, video, dan lembar contoh frame sekaligus: `_build/video/buat.sh 03a-gravitasi <folder lembar contoh>`.
 
