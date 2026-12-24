@@ -1,6 +1,6 @@
 # Rencana Video Level 1
 
-Status: sepuluh video gelombang pertama sudah berupa draf dan menunggu tinjauan pengajar. Status tiap video ada di `video/README.md`.
+Status: seluruh 38 video dalam daftar sudah berupa draf dan menunggu tinjauan pengajar. Status tiap video ada di `video/README.md`. Video 06a memiliki dua versi: mendatar (`06a-irab`, sudah diterima) dan tegak (`06a-irab-tegak`).
 
 ## Peran Video
 
@@ -203,15 +203,22 @@ Video selebihnya dikerjakan setelah ada tanggapan penonton dan pengajar atas gel
 
 Setiap video melewati tiga tahap: naskah narasi ditinjau, draf video ditinjau, lalu diterima pengajar.
 
-## Yang Perlu Diputuskan
+## Yang Perlu Diperiksa Pengajar
 
-1. **Daftar dan prioritas.** Video mana yang ditambah, dibuang, atau diubah prioritasnya.
-2. **Nama folder.** Folder `video/pelajaran-06/` mengandaikan satu video per pelajaran. Usulan: `video/06a-irab/`, `video/11a-kana-inna/`, dan seterusnya, dengan kode dari tabel di atas.
-3. **Cara mengucapkan istilah.** Saat ini istilah Arab diucapkan dalam mode bahasa Arab, lalu disambungkan ke kalimat bahasa Indonesia. Pilihan lain: istilah ditulis dengan huruf Latin dan vokal bantu ("nashob", "rofa'", "jazem"), lalu seluruh kalimat diucapkan sekaligus. Contoh suara kedua cara ada di `_build/cache/uji-suara/`.
-4. **Isi 07a.** Matn menyatakan isim tidak pernah jazm dan fi'il tidak pernah jarr. `textbook/pelajaran-07/index.md` baris 28 menyatakan rafa', nashb, dan jarr berlaku untuk isim dan fi'il mudhari'. Video 07a akan mengikuti matn, sehingga baris itu perlu diperbaiki lebih dahulu atau bersamaan.
-5. **Kisah putri Abu al-Aswad (02a).** Kisah ini belum ada di `textbook/pelajaran-02/index.md`. Riwayatnya masyhur, tetapi lafalnya beragam: sebagian menyebut "ajmal", sebagian "ahsan". Pengajar perlu menetapkan lafal dan sumber yang digunakan, lalu kisah itu ditambahkan juga ke textbook agar video dan buku sejalan.
-6. **Contoh ayat di Pelajaran 3.** Perubahan satu harakat yang membalik makna ayat cocok untuk video tersendiri. Namun video itu akan menampilkan bacaan yang keliru atas sebuah ayat, sehingga perlu pertimbangan pengajar. Video 03a tidak memuat contoh ini.
-7. **Tempat terbit.** YouTube Shorts, Instagram Reels, TikTok, status WhatsApp, atau sebagian di antaranya. Pilihan ini menentukan batas panjang video.
+Hal-hal berikut diputuskan saat draf dibuat dan belum diperiksa pengajar.
+
+1. **Kisah putri Abu al-Aswad (02a).** Kisah ini tidak ada di `textbook/pelajaran-02/index.md`. Draf menggunakan lafal "ma ajmalus-sama'i" dan "ma ajmalas-sama'a".
+2. **Isi 07a.** Draf mengikuti matn: isim menempati rafa', nashb, dan jarr; fi'il mudhari' menempati rafa', nashb, dan jazm. `textbook/pelajaran-07/index.md` baris 28 menyatakan hal yang berbeda.
+3. **Kalimat yang disusun sendiri.** Tiga kalimat tidak ada di textbook dan disusun dari kosakata pelajarannya: "marartu bi-rajulin karimin" (12a), "ja'ar-rajulur-rakibu" sebagai pembanding hal (15a), dan "lan yaktuba" (23a).
+4. **Pilihan jawaban yang salah pada tebakan.** Beberapa tebakan menampilkan bentuk yang keliru sebagai pilihan (11a, 15a, 19a, 20a, 22a). Bentuk itu diberi tanda silang saat jawaban dibuka.
+5. **Ayat.** Suara tidak membacakan ayat. Ejaan ayat mengikuti textbook pelajaran yang bersangkutan, dan sebagian belum Rasm Utsmani (misalnya QS At-Talaq: 2 pada 25a dan QS Yusuf: 4 pada 16a).
+6. **Pelafalan istilah.** Istilah ditulis dengan huruf Latin dan dibacakan oleh suara bahasa Indonesia, sebagian dengan vokal bantu ("nashob", "rofa'"). Ejaan yang benar selalu tampil di layar.
+7. **Humor.** Tiap video memuat paling banyak satu kalimat ringan. Video 01b tidak memuatnya.
+
+## Yang Masih Terbuka
+
+- **Tempat terbit.** Usulan: YouTube sebagai tempat utama (Shorts dan satu daftar putar berurutan), file yang sama diteruskan lewat WhatsApp dan diunggah ke Instagram Reels. Belum diputuskan.
+- **Contoh ayat di Pelajaran 3.** Perubahan satu harakat yang membalik makna ayat tidak dibuat videonya, karena video itu akan menampilkan bacaan yang keliru atas sebuah ayat.
 
 ## Yang Sudah Diputuskan
 
@@ -220,4 +227,5 @@ Setiap video melewati tiga tahap: naskah narasi ditinjau, draf video ditinjau, l
 - Tanpa gambar manusia.
 - Suara mesin boleh digunakan, dengan keterangan bahwa suaranya buatan mesin.
 - Gaya bahasa setengah resmi; humor sedikit, cerdas, dan halus.
+- Daftar video dan prioritasnya, serta nama folder `video/KODE-nama/`.
 - Kredit boleh menyebut Claude Code, nama model, Supertonic, dan sarana lain yang digunakan.

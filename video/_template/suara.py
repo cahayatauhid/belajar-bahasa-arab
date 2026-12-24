@@ -167,13 +167,17 @@ def unloop(h):
     """Buang ulangan yang terpotong di akhir hasil pengenal suara.
 
     Pada ucapan pendek (sekitar 2 detik) pengenal suara kadang menulis kalimat
-    yang sama dua kali, dan ulangan itu selalu terpotong di tengah. Suaranya
+    yang sama dua kali atau lebih, dan ulangan terakhir selalu terpotong di tengah. Suaranya
     sendiri tidak berulang: panjangnya sesuai dengan satu kali ucapan. Ulangan
     yang utuh tidak dibuang, sehingga suara yang benar-benar berulang tetap gagal.
     """
-    m = re.match(r'(.+?[.?!]) (.+)$', h)
-    if m and len(m.group(2)) < len(m.group(1)) and m.group(1).startswith(m.group(2)):
-        return m.group(1)
+    for m in re.finditer(r'[.?!] ', h):
+        first = h[:m.end() - 1]
+        rest = h[m.end():]
+        while rest.startswith(first + ' '):
+            rest = rest[len(first) + 1:]
+        if rest and len(rest) < len(first) and first.startswith(rest):
+            return first
     return h
 
 
