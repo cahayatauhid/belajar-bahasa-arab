@@ -26,11 +26,11 @@ Cara membaca tiap baris ucapan:
 ## Adegan 3: Tebak
 
 - [nama] Kata depan ini disebut *{harf jarr|harof jar}*.
-- [soal] (0.3) Sekarang coba. *Ke masjid*: yang mana? (1.2)
+- [soal] (0.3) Sekarang coba. *Ke masjid*: yang mana? (3.0)
 - [jawab] Yang *kedua*. Sesudah ila, berakhir kasrah.
 - [ajak] (0.3) Dalam *bismillah*, mana kata depannya? (0.4)
 
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: kata kerja yang *berganti penanda*. (2.0)
+- [next] (0.2) Berikutnya: dua kata, *satu makna*. (2.0)

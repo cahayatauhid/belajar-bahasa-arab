@@ -28,5 +28,5 @@ SCENES = [
         A('الْحَمْدُ لِلَّهِ', 760, ('ajak', 0, .3), 170),
         N("khabarnya jenis yang mana?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End("Empat jenis tabi'")),
+    board(End("Fa'il: pelaku pekerjaan")),
 ]

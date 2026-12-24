@@ -29,11 +29,11 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 4: Tebak
 
-- [soal] Sekarang coba. *Allahu karimun*: mana khabarnya? (1.2)
+- [soal] Sekarang coba. *Allahu karimun*: mana khabarnya? (3.0)
 - [jawab] *Karimun*. Itulah keterangan tentang yang dibicarakan.
 - [ajak] (0.3) Dalam *alhamdulillah*, mana yang dibicarakan? (0.4)
 
 ## Adegan 5: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *pelaku* pekerjaan. (2.0)
+- [next] (0.2) Berikutnya: *tiga jenis* khabar. (2.0)

@@ -38,4 +38,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 5: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Selanjutnya, lanjutkan di *buku Level 1*. (2.0)
+- [next] (0.2) Berikutnya: *satu huruf* tambahan. (2.0)

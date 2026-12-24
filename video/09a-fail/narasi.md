@@ -27,7 +27,7 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 4: Tebak
 
-- [soal] Sekarang coba. Murid itu menulis pelajaran: mana pelakunya? (1.2)
+- [soal] Sekarang coba. Murid itu menulis pelajaran: mana pelakunya? (3.0)
 - [jawab] Yang berakhir *dhammah*. Yang berakhir fathah adalah objeknya.
 - [canda] (0.3) Penanda tidak pernah salah tunjuk.
 - [ajak] (0.3) Dalam *qala Rasulullah*: siapa pelakunya? (0.4)
@@ -35,4 +35,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 5: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *kana* dan *inna*. (2.0)
+- [next] (0.2) Berikutnya: dari *aktif* ke *pasif*. (2.0)

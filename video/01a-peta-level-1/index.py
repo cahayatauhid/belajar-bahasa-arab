@@ -151,7 +151,7 @@ def s_hasil(c, t, K):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Mengapa belajar bahasa Arab")
+    closing(c, t, 0, K.s('next'), 'Mengapa belajar bahasa Arab')
 
 
 SCENES = [s_pembuka, s_peta, s_hasil, s_penutup]

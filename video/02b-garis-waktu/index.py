@@ -20,5 +20,5 @@ SCENES = [
         Box(660, 300, "Tashrif al-'Izzi", "shorf  \u00b7  Az-Zinjani, w. 655 H", ('matan', .7), solid=True),
         N("dua matan pegangan Level 1", 1060, ('matan', .7), 46, GOLD),
     ),
-    board(End('Kalam dan kalimah')),
+    board(End("Al-Qur'an dan kaidah bahasa Arab")),
 ]

@@ -50,11 +50,11 @@ def table(c, t, K, rows, starts, top):
         y = top + i * 280
         panel(c, 90, y, 900, 250, a, NAVY, .06)
         if pattern:
-            ar(c, pattern, y + 120, 96, a, x=280, limit=300, col=MUTED)
+            ar(c, pattern, y + 112, 90, a, x=280, limit=300, col=MUTED)
             arrow(c, W / 2, y + 90, a, 80)
-            ar(c, word, y + 125, 120, a, x=790, limit=330, ink=root(idx, a))
+            ar(c, word, y + 112, 100, a, x=790, limit=330, ink=root(idx, a))
         else:
-            ar(c, word, y + 125, 120, a, limit=500, ink=root(idx, a))
+            ar(c, word, y + 112, 100, a, limit=500, ink=root(idx, a))
         latin(c, meaning, y + 215, 46, a, MUTED, IT)
 
 
@@ -72,14 +72,14 @@ def s_ganti(c, t, K):
         a = R(t, starts[i], .3)
         y = 520 + i * 250
         panel(c, 90, y, 900, 222, a, NAVY, .06)
-        ar(c, pattern, y + 110, 84, a, x=280, limit=300, col=MUTED)
-        arrow(c, W / 2, y + 82, a, 80)
-        ar(c, word, y + 115, 104, a, x=790, limit=330, ink=root(idx, a))
+        ar(c, pattern, y + 98, 78, a, x=280, limit=300, col=MUTED)
+        arrow(c, W / 2, y + 74, a, 80)
+        ar(c, word, y + 98, 86, a, x=790, limit=330, ink=root(idx, a))
         latin(c, meaning, y + 192, 42, a, MUTED, IT)
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Lanjutkan di buku Level 1")
+    closing(c, t, 0, K.s('next'), 'Satu huruf tambahan')
 
 
 SCENES = [s_pembuka, s_akar, s_pola, s_ganti, s_penutup]

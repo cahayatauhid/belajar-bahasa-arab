@@ -45,4 +45,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 5: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: dua kata, *satu makna*. (2.0)
+- [next] (0.2) Berikutnya: *kana* dan *inna*. (2.0)

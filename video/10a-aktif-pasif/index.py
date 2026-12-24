@@ -78,7 +78,7 @@ def s_guna(c, t, K):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Idhafah: dua kata, satu makna")
+    closing(c, t, 0, K.s('next'), 'Kana dan inna')
 
 
 SCENES = [s_pembuka, s_aktif, s_pasif, s_guna, s_penutup]

@@ -31,4 +31,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: kata yang *berubah*, dan yang *tetap*. (2.0)
+- [next] (0.2) Berikutnya: *penanda jabatan* kata. (2.0)

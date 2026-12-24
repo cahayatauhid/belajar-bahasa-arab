@@ -38,5 +38,5 @@ SCENES = [
         N("QS Al-Ikhlas: 1", 870, ('ajak', 0, .3), 38),
         N("mana kata gantinya?", 960, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End('Dhamir yang tersembunyi')),
+    board(End('Dhamir yang menempel')),
 ]

@@ -26,5 +26,5 @@ SCENES = [
         A('بِسْمِ اللَّهِ', 760, ('ajak', 0, .3), 200),
         N("mana kata depannya?", 950, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End("Tiga keadaan fi'il mudhari'")),
+    board(End('Idhafah: dua kata, satu makna')),
 ]

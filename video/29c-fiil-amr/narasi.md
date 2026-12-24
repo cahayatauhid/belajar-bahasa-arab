@@ -24,11 +24,11 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 3: Tebak
 
-- [soal] Sekarang coba. Perintah untuk *membaca*: yang mana? (1.2)
+- [soal] Sekarang coba. Perintah untuk *membaca*: yang mana? (3.0)
 - [jawab] Yang *kedua*. Itulah kata pertama dalam wahyu pertama.
 - [ajak] (0.3) Kata perintah apa lagi yang kita dengar setiap hari? (0.4)
 
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *satu huruf* tambahan. (2.0)
+- [next] (0.2) Berikutnya: *akar tiga huruf*. (2.0)

@@ -23,11 +23,11 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 3: Tebak
 
-- [soal] Sekarang coba. Lelaki itu menulis pelajaran: mana objeknya? (1.2)
+- [soal] Sekarang coba. Lelaki itu menulis pelajaran: mana objeknya? (3.0)
 - [jawab] Yang berakhir *fathah*. Itulah sasaran pekerjaannya.
 - [ajak] (0.3) Kalau objeknya diletakkan di depan, apakah artinya berubah? (0.4)
 
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: penjelas bagi yang *samar*. (2.0)
+- [next] (0.2) Berikutnya: keterangan *keadaan*. (2.0)

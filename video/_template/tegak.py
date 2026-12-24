@@ -6,7 +6,7 @@ TikTok). Isi penting diletakkan di antara SAFE_TOP dan SAFE_BOTTOM.
 """
 import re
 
-from gambar import (AR, BD, BG, GOLD, IT, MUTED, NAVY, RG, R, ar_paint, ar_width, lerp, logo, mix,
+from gambar import (AR, BD, BG, GOLD, IT, MUTED, NAVY, RG, R, ar_extent, ar_paint, ar_width, lerp, logo, mix,
                     pill, rrect, sign_of, text, width)
 
 W, H = 1080, 1920
@@ -14,6 +14,7 @@ SIZE = (W, H)
 SAFE_TOP = 200
 SAFE_BOTTOM = 1500
 CAPTION_Y = 1455   # garis dasar teks layar
+THINK = 3.0        # detik berpikir pada tebakan, sebelum jawaban dibuka; sama dengan jeda sesudah [soal]
 CAPTION_SIZE = 84
 CAPTION_WIDTH = 940
 CAPTION_HOLD = .6  # teks layar bertahan selama jeda pendek sesudahnya
@@ -75,7 +76,50 @@ def ar(c, t, y, sz, al=1, x=W / 2, limit=960, ink=None, col=NAVY):
 
     ink(nomor kata, indeks huruf) -> (warna, alpha); tanpa ink semua kata berwarna col.
     """
-    ar_paint(c, t, x, y, fit(t, sz, limit), ink or (lambda w, cl: (col, al)))
+    sz = fit(t, sz, limit)
+    box = _box_at(c, x, y)
+    if box:
+        # tulisan di dalam kotak: kecilkan dan geser sampai harakatnya tidak menyentuh tepi kotak
+        top, bottom = box[0] + BOX_PAD, box[1] - BOX_PAD
+        up, down = ar_extent(t, sz)
+        k = min(1, (bottom - top) / (up + down))
+        sz, up, down = sz * k, up * k, down * k
+        y = min(max(y, top + up), bottom - down)
+    ar_paint(c, t, x, y, sz, ink or (lambda w, cl: (col, al)))
+
+
+BOX_PAD = 8
+_boxes = {'c': None, 'rects': []}   # kotak yang sudah digambar pada frame ini
+
+
+def _box(c, x, y, w, h):
+    if _boxes['c'] is not c:
+        _boxes['c'] = c
+        _boxes['rects'] = []
+    _boxes['rects'].append((x, y, w, h))
+
+
+def _box_at(c, x, y):
+    """(atas, bawah) kotak terkecil yang memuat titik (x, y) pada frame ini, atau None."""
+    if _boxes['c'] is not c:
+        return None
+    hit = [r for r in _boxes['rects'] if r[0] <= x <= r[0] + r[2] and r[1] <= y <= r[1] + r[3]]
+    if not hit:
+        return None
+    r = min(hit, key=lambda r: r[3])
+    return r[1], r[1] + r[3]
+
+
+def ar_in(c, t, top, height, sz, al=1, x=W / 2, limit=960, ink=None, col=NAVY, pad=14):
+    """Kalimat Arab di dalam kotak setinggi height mulai dari top.
+
+    Ukuran huruf dikecilkan sampai seluruh tulisan, termasuk harakatnya, muat dengan
+    jarak pad dari tepi atas dan bawah. Tulisan ditengahkan menurut tinggi tintanya.
+    """
+    sz = fit(t, sz, limit)
+    up, down = ar_extent(t, sz)
+    k = min(1, (height - 2 * pad) / (up + down))
+    ar_paint(c, t, x, top + height / 2 + (up - down) * k / 2, sz * k, ink or (lambda w, cl: (col, al)))
 
 
 def signs(t, marks, al=1, base=NAVY):
@@ -113,6 +157,7 @@ def panel(c, x, y, w, h, al, fill=NAVY, tint=1.0, r=22):
     """Kotak bersudut bulat. tint < 1 membuat isinya pucat."""
     if al <= .004:
         return
+    _box(c, x, y, w, h)
     rrect(c, x, y, w, h, r)
     c.set_source_rgba(*mix(BG, fill, tint), al)
     c.fill()
@@ -121,6 +166,7 @@ def panel(c, x, y, w, h, al, fill=NAVY, tint=1.0, r=22):
 def frame_box(c, x, y, w, h, al, col=NAVY, lw=4, r=22, dash=False):
     if al <= .004:
         return
+    _box(c, x, y, w, h)
     rrect(c, x, y, w, h, r)
     c.set_source_rgba(*col, al)
     c.set_line_width(lw)
@@ -167,24 +213,32 @@ def quiz(c, t, ask, reveal, options, correct, y=820, out=None, arabic=False):
     """
     gone = 1 - R(t, out, .3) if out is not None else 1
     shown = R(t, reveal, .3)
+    h, pitch = (190, 220) if arabic else (150, 190)
+    # waktu berpikir: garis emas menyusut selama THINK detik sebelum jawaban dibuka
+    left = min(1, max(0, (reveal - t) / THINK))
+    if 0 < left < 1:
+        by = y + (len(options) - 1) * pitch + h + 34
+        c.set_source_rgba(*GOLD, gone)
+        c.rectangle(W / 2 - 420 * left, by, 840 * left, 10)
+        c.fill()
     for i, label in enumerate(options):
         a = R(t, ask + i * .15, .3) * gone
         if a <= 0:
             continue
-        oy = y + i * 190
+        oy = y + i * pitch
         right = i == correct
-        panel(c, 120, oy, 840, 150, a * lerp(1, 1 if right else .45, shown), NAVY, lerp(.08, 1 if right else .08, shown))
-        frame_box(c, 120, oy, 840, 150, a * lerp(1, 1 if right else .35, shown))
+        panel(c, 120, oy, 840, h, a * lerp(1, 1 if right else .45, shown), NAVY, lerp(.08, 1 if right else .08, shown))
+        frame_box(c, 120, oy, 840, h, a * lerp(1, 1 if right else .35, shown))
         ink = mix(NAVY, BG, shown) if right else NAVY
         la = a * lerp(1, 1 if right else .45, shown)
         if arabic:
-            ar(c, label, oy + 100, 96, la, x=490, limit=620, col=ink)
+            ar_in(c, label, oy, h, 96, la, x=490, limit=620, col=ink)
         else:
             latin(c, label, oy + 96, 62, la, ink, BD, limit=640)
         if right:
-            tick(c, 880, oy + 75, 38, shown * gone)
+            tick(c, 880, oy + h / 2, 38, shown * gone)
         else:
-            cross(c, 880, oy + 75, 38, shown * gone)
+            cross(c, 880, oy + h / 2, 38, shown * gone)
 
 
 def closing(c, t, show, next_at, next_title):
@@ -214,7 +268,7 @@ def word_rows(c, items, y, pitch=165, x=140, w=800):
             continue
         ry = y + i * pitch + dy
         panel(c, x, ry, w, pitch - 28, al, NAVY, .06)
-        ar(c, word, ry + pitch * .56, pitch * .58, al, x=x + w - 190, limit=330, ink=ink)
+        ar_in(c, word, ry, pitch - 28, pitch * .58, al, x=x + w - 190, limit=330, ink=ink, pad=8)
         latin(c, label, ry + pitch * .52, pitch * .34, al, col, BD, x=x + 50, limit=w - 440, an=0)
 
 
@@ -282,10 +336,47 @@ def _alpha(t, K, at, until, d=.3):
 
 def board(*elements):
     """Adegan yang terdiri atas unsur-unsur di bawah ini."""
+    _clear(elements)
+
     def draw(c, t, K):
         for e in elements:
             e(c, t, K)
     return draw
+
+
+CLEAR = 12   # jarak minimal antara catatan dan tinta tulisan Arab di dekatnya
+NUDGE = 40   # geseran terbesar yang dilakukan otomatis
+
+
+def _clear(elements):
+    """Geser catatan dan teks Latin (N, L) yang menyentuh tulisan Arab (A) menjauh darinya.
+
+    Tinggi tulisan Arab dihitung dari tintanya, termasuk harakat. Teks di atas garis dasar
+    tulisan Arab digeser ke atas, teks di bawahnya digeser ke bawah.
+    """
+    def cue(spec):
+        return spec if isinstance(spec, str) else spec[0] if isinstance(spec, tuple) else None
+
+    def apart(p, q):
+        """True bila p hilang pada ucapan yang sama dengan munculnya q."""
+        return cue(p[1]) is not None and cue(p[1]) == cue(q[0])
+
+    arabs = [e for e in elements if hasattr(e, 'arab')]
+    for e in elements:
+        if not hasattr(e, 'text'):
+            continue
+        x, y, sz = e.text
+        for other in arabs:
+            ax, ay, half, up, down = other.arab
+            if abs(x - ax) > half + 200 or apart(e.span, other.span) or apart(other.span, e.span):
+                continue
+            top, bottom = y - sz * .72, y + sz * .24
+            if bottom <= ay - up - CLEAR or top >= ay + down + CLEAR:
+                continue
+            dy = ay - up - CLEAR - bottom if y < ay else ay + down + CLEAR - top
+            # tumpang-tindih yang besar berarti kedua unsur tampil bergantian di tempat yang sama
+            if abs(dy) <= NUDGE and abs(dy) > abs(e.shift['dy']):
+                e.shift['dy'] = dy
 
 
 def A(s, y, at=0, sz=150, gold=(), until=None, x=W / 2, limit=960, col=NAVY, words=(), head=0, tail=0):
@@ -299,17 +390,30 @@ def A(s, y, at=0, sz=150, gold=(), until=None, x=W / 2, limit=960, col=NAVY, wor
         sets |= edge(s, head, tail)
         ar(c, s, y, sz, a, x=x, limit=limit,
            ink=lambda w, cl: (GOLD if cl in sets or w in words else col, a))
+    size = fit(s, sz, limit)
+    e.arab = (x, y, ar_width(s, size) / 2, *ar_extent(s, size))
+    e.span = (at, until)
     return e
 
 
 def L(s, y, at=0, sz=64, col=NAVY, until=None, x=W / 2, f=BD, limit=960):
     """Teks Latin tebal."""
-    return lambda c, t, K: latin(c, s, y, sz, _alpha(t, K, at, until), col, f, x=x, limit=limit)
+    shift = {'dy': 0}
+
+    def e(c, t, K):
+        latin(c, s, y + shift['dy'], sz, _alpha(t, K, at, until), col, f, x=x, limit=limit)
+    e.text, e.shift, e.span = (x, y, sz), shift, (at, until)
+    return e
 
 
 def N(s, y, at=0, sz=42, col=MUTED, until=None, x=W / 2):
     """Catatan miring."""
-    return lambda c, t, K: note(c, s, y, _alpha(t, K, at, until), sz, col, x=x)
+    shift = {'dy': 0}
+
+    def e(c, t, K):
+        note(c, s, y + shift['dy'], _alpha(t, K, at, until), sz, col, x=x)
+    e.text, e.shift, e.span = (x, y, sz), shift, (at, until)
+    return e
 
 
 def Row(i, word, label, at=0, lit=None, until=None, y=720, pitch=165, sign=True, move=None, head=0, tail=0):
@@ -342,9 +446,9 @@ def Chg(y, old, new, label, at=0, then=None, until=None, sign=True):
         b = a * R(t, when(K, then if then is not None else at) + (.4 if then is None else 0), .4)
         panel(c, 90, y, 900, 230, a, NAVY, .06)
         fade = a * lerp(1, .45, b)
-        ar(c, old, y + 135, 110, fade, x=780, limit=300, ink=signs(old, {0: 1}, fade) if sign else None)
-        arrow(c, W / 2, y + 100, b, 90, left=True)
-        ar(c, new, y + 135, 110, b, x=300, limit=300, ink=signs(new, {0: 1}, b) if sign else None)
+        ar_in(c, old, y, 170, 110, fade, x=780, limit=300, ink=signs(old, {0: 1}, fade) if sign else None, pad=8)
+        arrow(c, W / 2, y + 85, b, 90, left=True)
+        ar_in(c, new, y, 170, 110, b, x=300, limit=300, ink=signs(new, {0: 1}, b) if sign else None, pad=8)
         latin(c, label, y + 205, 38, a, MUTED, IT, limit=840)
     return e
 
@@ -371,7 +475,7 @@ def Box(y, h, title, sub=None, at=0, until=None, solid=False, arab=None, lit=Non
             latin(c, sub, ty + min(60, h * .22), min(46, h * .17), a, mix(MUTED, mix(BG, GOLD, .8), on), IT,
                   x=cx, limit=lim, an=an)
         if arab:
-            ar(c, arab, y + h / 2 + h * .14, min(120, h * .42), a, x=800, limit=320, col=mix(GOLD, GOLD, on))
+            ar_in(c, arab, y, h, min(120, h * .42), a, x=800, limit=320, col=GOLD, pad=10)
     return e
 
 

@@ -30,4 +30,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *kata perintah*. (2.0)
+- [next] (0.2) Berikutnya: akhiran pada *kata kerja lampau*. (2.0)

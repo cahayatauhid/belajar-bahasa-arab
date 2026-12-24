@@ -37,6 +37,14 @@ VOICE = 7  # nomor suara pada model Supertonic 3
 # Nilai kemiripan minimal (0..1) antara yang terdengar dan yang seharusnya.
 MIN_SCORE = {'kalimat': .85, 'istilah': .85, 'ucapan': .80}
 
+# Mode mengalir (video tegak): kecepatan mesin suara dan hening minimal sesudah tanda baca.
+# Mesin suara tidak menjeda dengan tetap, jadi tiap kalimat dibuat sendiri-sendiri
+# lalu disambung dengan hening sepanjang ini.
+FLOW_SPEED = .87
+GAP = {'.': .55, '?': .55, '!': .55, ':': .35, ',': .28}
+TAKE_GAP = .35     # hening minimal sesudah potongan bahasa Arab
+BREAK = re.compile(r'(?<=[.?!:]) |(?<=[.?!:]\*) ')
+
 _tts = None
 _asr = {}
 
@@ -201,6 +209,78 @@ def make_line(text, shown):
     return require('ucapan', text, best, heard)
 
 
+def fragments(spoken, shown):
+    """Pecah satu ucapan di tiap titik, tanda tanya, tanda seru, dan titik dua.
+
+    Mengembalikan [(teks yang dibacakan, tulisan di layar)].
+    """
+    a = BREAK.split(spoken.strip())
+    b = BREAK.split(shown.strip())
+    if len(a) != len(b):
+        raise SystemExit(f'"{shown}": jumlah kalimat pada tulisan layar ({len(b)}) berbeda dari yang dibacakan ({len(a)})')
+    for x in b:
+        if x.count('*') % 2:
+            raise SystemExit(f'"{shown}": tanda * tidak boleh melewati batas kalimat')
+    return list(zip(a, b))
+
+
+def quiet(x, sr, least):
+    """Hening di dalam x (bukan di ujungnya) yang panjangnya minimal least detik: [(mulai, selesai)] dalam sampel."""
+    e = np.convolve(np.abs(x), np.ones(441) / 441, 'same') < .008
+    edge = np.flatnonzero(np.diff(np.concatenate([[0], e.view(np.int8), [0]])))
+    return [(i, j) for i, j in zip(edge[::2], edge[1::2]) if i > 0 and j < len(x) - 3100 and j - i >= least * sr]
+
+
+def widen_commas(x, text, sr):
+    """Panjangkan jeda koma yang sudah dibuat mesin suara menjadi GAP[','].
+
+    Hanya hening 0,1 detik atau lebih yang dipanjangkan (hening di dalam kata lebih pendek
+    dari itu), paling banyak sejumlah koma dalam teks.
+    """
+    n = len(re.findall(r',(?= )', text))
+    runs = sorted(quiet(x, sr, .1), key=lambda r: r[0] - r[1])[:n]
+    for i, j in sorted(runs, reverse=True):
+        add = int(GAP[','] * sr) - (j - i)
+        if add > 0:
+            m = (i + j) // 2
+            x = np.concatenate([x[:m], np.zeros(add, np.float32), x[m:]])
+    return x
+
+
+def flow_line(spoken, shown, sr):
+    """Satu ucapan mode mengalir: [(suara, tulisan layar, hening minimal sesudahnya)], satu per kalimat.
+
+    Kalimat yang belum tersimpan dibuat sampai 3 kali; pemeriksaan dilakukan atas seluruh ucapan.
+    """
+    parts = fragments(spoken, shown)
+
+    def path(f):
+        return CACHE / (hashlib.sha1(f'alir|{VOICE}|{FLOW_SPEED}|{f}'.encode()).hexdigest() + '.npy')
+
+    have = {f: np.load(path(f)) for f, _ in parts if path(f).exists()}
+    missing = sorted({f for f, _ in parts} - set(have))
+    if missing:
+        best = None
+        heard = []
+        hush = np.zeros(int(.3 * sr), np.float32)
+        for _ in range(3):
+            new = {f: trim(say(f, 'id', FLOW_SPEED)) for f in missing}
+            whole = np.concatenate([y for f, _ in parts for y in ((have | new)[f], hush)])
+            h = unloop(hear(whole, 'id'))
+            heard.append(h)
+            score = max(similar(words(h), words(spoken)), similar(words(h), words(shown.replace('*', ''))))
+            if best is None or score > best[0]:
+                best = (score, h, new)
+            if score > .97:
+                break
+        new = require('ucapan', spoken, best, heard)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        for f, x in new.items():
+            np.save(path(f), x)
+        have |= new
+    return [(widen_commas(have[f], f, sr), g, GAP.get(g.replace('*', '')[-1], 0)) for f, g in parts]
+
+
 def trim(x):
     """Buang hening di awal dan akhir, redupkan ujungnya, samakan kekerasan suara."""
     e = np.convolve(np.abs(x), np.ones(441) / 441, 'same')
@@ -246,7 +326,7 @@ def build(lesson):
     if mode == 'berjam':
         maps, out = build_clocked(scenes, narration, sound, sr)
     else:
-        maps, out = build_flowing(narration, takes, sound, sr)
+        maps, out = build_flowing(narration, takes, audio, sr)
     sf.write(str(lesson / 'suara/narr.flac'), out, sr, subtype='PCM_16')
     (lesson / 'suara/maps.json').write_text(json.dumps(maps, ensure_ascii=False))
     print('total', round(len(out) / sr, 2), 'detik')
@@ -272,10 +352,15 @@ def build_clocked(scenes, narration, sound, sr):
     return maps, out[:int(base * sr)]
 
 
-def build_flowing(narration, takes, sound, sr):
-    """Mengalir: ucapan disambung; maps mencatat waktu tiap ucapan dan tiap potongan teks layar."""
+def build_flowing(narration, takes, audio, sr):
+    """Mengalir: ucapan disambung; maps mencatat waktu tiap ucapan dan tiap potongan teks layar.
+
+    Di antara dua potongan suara selalu ada hening minimal menurut tanda baca penutup
+    potongan sebelumnya (GAP). Jeda yang tertulis di narasi.md dihitung ke dalamnya.
+    """
     data = []
     pieces = []
+    need = 0.0     # hening minimal sebelum suara berikutnya
     for n, cues in enumerate(narration, 1):
         t = 0.0
         named = {}
@@ -283,20 +368,33 @@ def build_flowing(narration, takes, sound, sr):
         for name, parts in cues:
             start = t
             for part in parts:
-                x = sound(part)
-                length = len(x) / sr
+                if part[0] == 'pause':
+                    pieces.append(np.zeros(int(part[1] * sr), np.float32))
+                    t += len(pieces[-1]) / sr
+                    need -= part[1]
+                    continue
                 if part[0] == 'take':
-                    captions.append({'a': round(t, 3), 'b': round(t + length, 3), 'ar': takes[part[1]].spellings[0]})
-                elif part[0] == 'say':
-                    chunks = phrases(part[2])
-                    total = sum(w for w, _ in chunks)
-                    at = t
-                    for weight, chunk in chunks:
-                        share = length * weight / total
-                        captions.append({'a': round(at, 3), 'b': round(at + share, 3), 'words': chunk})
-                        at += share
-                pieces.append(x)
-                t += length
+                    items = [(trim(audio[part[1]]), None, TAKE_GAP)]
+                else:
+                    items = flow_line(part[1], part[2], sr)
+                for x, shown, after in items:
+                    if need > 0:
+                        pieces.append(np.zeros(int(need * sr), np.float32))
+                        t += len(pieces[-1]) / sr
+                    length = len(x) / sr
+                    if shown is None:
+                        captions.append({'a': round(t, 3), 'b': round(t + length, 3), 'ar': takes[part[1]].spellings[0]})
+                    else:
+                        chunks = phrases(shown)
+                        total = sum(w for w, _ in chunks)
+                        at = t
+                        for weight, chunk in chunks:
+                            share = length * weight / total
+                            captions.append({'a': round(at, 3), 'b': round(at + share, 3), 'words': chunk})
+                            at += share
+                    pieces.append(x)
+                    t += length
+                    need = after
             named[name] = [round(start, 3), round(t, 3)]
         data.append({'duration': round(t, 3), 'cues': named, 'captions': captions})
         print('adegan', n, round(t, 1), 'detik', flush=True)

@@ -73,7 +73,7 @@ Video animasi menggunakan image Docker tersendiri:
 
 ```bash
 make video-image                       # one-time setup
-make video/06a-irab/index.mp4      # hasil tidak masuk git
+make video/hasil/06a-irab.mp4      # hasil tidak masuk git
 ```
 
 Slide langsung dibuka di browser, baik secara lokal maupun via GitHub Pages:

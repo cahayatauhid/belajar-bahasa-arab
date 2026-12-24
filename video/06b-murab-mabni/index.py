@@ -27,5 +27,5 @@ SCENES = [
         A('هُوَ', 1140, 'ajak', 170),
         N("berubah, atau tetap?", 1260, 'ajak', 48, GOLD),
     ),
-    board(End('Tiga jenis khabar')),
+    board(End("Empat keadaan i'rab")),
 ]

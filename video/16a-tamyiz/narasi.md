@@ -32,4 +32,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: bilangan *tiga sampai sepuluh*. (2.0)
+- [next] (0.2) Berikutnya: *kata depan*. (2.0)

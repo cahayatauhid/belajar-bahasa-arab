@@ -25,9 +25,9 @@ Cara membaca tiap baris ucapan:
 
 - [matan] Dua di antaranya menjadi pegangan *{Level 1|Level satu}*: *Al-Jurumiyyah* untuk nahwu, dan *{Tashrif al-'Izzi|Tasrif al Izzi}* untuk {shorf|shorof}.
 - [canda] (0.3) Tujuh abad disalin dan dicetak ulang. Belum ada revisi besar.
-- [ajak] (0.3) Ilmu apa lagi yang kita pelajari dari buku setua itu? (0.4)
+- [ajak] (0.3) Lalu, apa hubungan ilmu ini dengan *Al-Qur'an*? (0.4)
 
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *kalam* dan *kalimah*. (2.0)
+- [next] (0.2) Berikutnya: Al-Qur'an dan *kaidah bahasa Arab*. (2.0)

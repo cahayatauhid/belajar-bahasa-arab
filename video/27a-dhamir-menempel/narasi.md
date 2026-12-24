@@ -23,7 +23,7 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 3: Tebak
 
-- [soal] Sekarang coba. *Rabbana*: Tuhan siapa? (1.2)
+- [soal] Sekarang coba. *Rabbana*: Tuhan siapa? (3.0)
 - [jawab] Tuhan *kami*. Akhiran *na* berarti kami.
 - [canda] (0.3) Mirip bahasa Indonesia. Hanya lebih hemat spasi.
 - [ajak] (0.3) Dalam Al-Fatihah ayat kelima, mana kata gantinya? (0.4)
@@ -31,4 +31,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: akhiran pada *kata kerja lampau*. (2.0)
+- [next] (0.2) Berikutnya: kata ganti yang *tersembunyi*. (2.0)

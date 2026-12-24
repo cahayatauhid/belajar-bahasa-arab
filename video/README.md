@@ -6,45 +6,45 @@ Video pendek bernarasi. Tiap folder `video/KODE-nama/` adalah satu video; kode d
 
 | Video | Status |
 |-------|--------|
-| `01a-peta-level-1` | Tegak, 43 detik. Draf, menunggu tinjauan pengajar. |
-| `01b-mengapa-belajar` | Tegak, 41 detik. Draf, menunggu tinjauan pengajar. |
-| `02a-kisah-nahwu` | Tegak, 42 detik. Kisah putri Abu al-Aswad berasal dari luar textbook; susunan katanya perlu diperiksa. Draf, menunggu tinjauan pengajar. |
-| `02b-garis-waktu` | Tegak, 39 detik. Draf, menunggu tinjauan pengajar. |
-| `03a-gravitasi` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
-| `04a-bentuk-huruf` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
-| `04b-kalam-kalimah` | Tegak, 30 detik. Draf, menunggu tinjauan pengajar. |
-| `05a-tiga-jenis-kata` | Tegak, 36 detik. Draf, menunggu tinjauan pengajar. |
-| `05b-tanda-isim-fiil` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
-| `06a-irab-tegak` | Tegak, 34 detik. Versi ringkas dari `06a-irab`. Draf, menunggu tinjauan pengajar. |
+| `01a-peta-level-1` | Tegak, 57 detik. Draf, menunggu tinjauan pengajar. |
+| `01b-mengapa-belajar` | Tegak, 54 detik. Draf, menunggu tinjauan pengajar. |
+| `02a-kisah-nahwu` | Tegak, 50 detik. Kisah putri Abu al-Aswad berasal dari luar textbook; susunan katanya perlu diperiksa. Draf, menunggu tinjauan pengajar. |
+| `02b-garis-waktu` | Tegak, 45 detik. Draf, menunggu tinjauan pengajar. |
+| `03a-gravitasi` | Tegak, 46 detik. Draf, menunggu tinjauan pengajar. |
+| `04a-bentuk-huruf` | Tegak, 36 detik. Draf, menunggu tinjauan pengajar. |
+| `04b-kalam-kalimah` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
+| `05a-tiga-jenis-kata` | Tegak, 45 detik. Draf, menunggu tinjauan pengajar. |
+| `05b-tanda-isim-fiil` | Tegak, 35 detik. Draf, menunggu tinjauan pengajar. |
+| `06a-irab-tegak` | Tegak, 41 detik. Versi ringkas dari `06a-irab`. Draf, menunggu tinjauan pengajar. |
 | `06a-irab` | Mendatar, 1 menit 58 detik. Diterima pengajar (24 Desember 2026). Belum diterbitkan. |
-| `06b-murab-mabni` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
-| `07a-empat-keadaan` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
-| `08a-mubtada-khabar` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
-| `08b-jenis-khabar` | Tegak, 22 detik. Draf, menunggu tinjauan pengajar. |
-| `09a-fail` | Tegak, 32 detik. Draf, menunggu tinjauan pengajar. |
-| `10a-aktif-pasif` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
-| `11a-kana-inna` | Tegak, 35 detik. Draf, menunggu tinjauan pengajar. |
-| `12a-tabi` | Tegak, 30 detik. Draf, menunggu tinjauan pengajar. |
-| `12b-empat-tabi` | Tegak, 25 detik. Draf, menunggu tinjauan pengajar. |
-| `13a-maful-bih` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
-| `15a-hal` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
-| `16a-tamyiz` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
-| `19a-harf-jarr` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
-| `20a-idhafah` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
-| `22a-bilangan` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
-| `23a-keadaan-mudhari` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
-| `25a-syarat-jawab` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
-| `26a-empat-belas-dhamir` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
-| `27a-dhamir-menempel` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
-| `28a-dhamir-tersembunyi` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
-| `29a-fiil-madhi` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
-| `29b-fiil-mudhari` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
-| `29c-fiil-amr` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
-| `30a-akar-wazan` | Tegak, 34 detik. Draf, menunggu tinjauan pengajar. |
-| `31a-satu-huruf-tambahan` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
-| `32a-dua-huruf-tambahan` | Tegak, 30 detik. Draf, menunggu tinjauan pengajar. |
-| `33a-istafala` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
-| `34a-satu-akar` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
+| `06b-murab-mabni` | Tegak, 35 detik. Draf, menunggu tinjauan pengajar. |
+| `07a-empat-keadaan` | Tegak, 46 detik. Draf, menunggu tinjauan pengajar. |
+| `08a-mubtada-khabar` | Tegak, 41 detik. Draf, menunggu tinjauan pengajar. |
+| `08b-jenis-khabar` | Tegak, 28 detik. Draf, menunggu tinjauan pengajar. |
+| `09a-fail` | Tegak, 42 detik. Draf, menunggu tinjauan pengajar. |
+| `10a-aktif-pasif` | Tegak, 39 detik. Draf, menunggu tinjauan pengajar. |
+| `11a-kana-inna` | Tegak, 47 detik. Draf, menunggu tinjauan pengajar. |
+| `12a-tabi` | Tegak, 36 detik. Draf, menunggu tinjauan pengajar. |
+| `12b-empat-tabi` | Tegak, 31 detik. Draf, menunggu tinjauan pengajar. |
+| `13a-maful-bih` | Tegak, 39 detik. Draf, menunggu tinjauan pengajar. |
+| `15a-hal` | Tegak, 42 detik. Draf, menunggu tinjauan pengajar. |
+| `16a-tamyiz` | Tegak, 35 detik. Draf, menunggu tinjauan pengajar. |
+| `19a-harf-jarr` | Tegak, 36 detik. Draf, menunggu tinjauan pengajar. |
+| `20a-idhafah` | Tegak, 48 detik. Draf, menunggu tinjauan pengajar. |
+| `22a-bilangan` | Tegak, 43 detik. Draf, menunggu tinjauan pengajar. |
+| `23a-keadaan-mudhari` | Tegak, 39 detik. Draf, menunggu tinjauan pengajar. |
+| `25a-syarat-jawab` | Tegak, 35 detik. Draf, menunggu tinjauan pengajar. |
+| `26a-empat-belas-dhamir` | Tegak, 38 detik. Draf, menunggu tinjauan pengajar. |
+| `27a-dhamir-menempel` | Tegak, 41 detik. Draf, menunggu tinjauan pengajar. |
+| `28a-dhamir-tersembunyi` | Tegak, 36 detik. Draf, menunggu tinjauan pengajar. |
+| `29a-fiil-madhi` | Tegak, 47 detik. Draf, menunggu tinjauan pengajar. |
+| `29b-fiil-mudhari` | Tegak, 41 detik. Draf, menunggu tinjauan pengajar. |
+| `29c-fiil-amr` | Tegak, 40 detik. Draf, menunggu tinjauan pengajar. |
+| `30a-akar-wazan` | Tegak, 43 detik. Draf, menunggu tinjauan pengajar. |
+| `31a-satu-huruf-tambahan` | Tegak, 36 detik. Draf, menunggu tinjauan pengajar. |
+| `32a-dua-huruf-tambahan` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
+| `33a-istafala` | Tegak, 34 detik. Draf, menunggu tinjauan pengajar. |
+| `34a-satu-akar` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
 
 Untuk membuat suara, video, dan lembar contoh frame sekaligus: `_build/video/buat.sh 03a-gravitasi <folder lembar contoh>`.
 
@@ -64,7 +64,7 @@ video/KODE-nama/suara/      narr.flac, maps.json, takes/*.flac
 _build/video/                  Dockerfile, requirements.txt, models/ (tidak masuk git)
 ```
 
-File `index.mp4` dan model suara tidak masuk git. File di `suara/` masuk git, karena hasil mesin suara berbeda di setiap pembuatan.
+Video hasil terkumpul di `video/hasil/`, satu file per video, bernama sesuai kodenya (`01a-peta-level-1.mp4`). Folder itu dan model suara tidak masuk git. File di `suara/` masuk git, karena hasil mesin suara berbeda di setiap pembuatan.
 
 ## Perintah
 
@@ -72,7 +72,7 @@ Prasyarat: Docker.
 
 ```bash
 make video-image                       # sekali saja
-make video/06a-irab/index.mp4      # video dari suara yang tersimpan
+make video/hasil/06a-irab.mp4      # video dari suara yang tersimpan
 make suara-06a-irab                # buat ulang suara; perlu model
 ```
 
@@ -104,6 +104,12 @@ Ada dua cara mengatur waktu. Cara yang berlaku ditentukan oleh bentuk baris ucap
 **Mengalir** (`- [nama] teks`), untuk video pendek tegak. Ucapan disambung tanpa henti dan gambar mengikuti suara. Tiap ucapan punya nama; fungsi adegan di `index.py` menanyakan kapan ucapan itu mulai (`K.s('nama')`) dan selesai (`K.e('nama')`). Teks layar dipecah menjadi potongan dua sampai empat kata dan tampil seiring dengan suara; `*kata*` berwarna emas; `{34|tiga puluh empat}` menampilkan "34" dan membacakan "tiga puluh empat". `maps.json` menyimpan waktu tiap ucapan dan tiap potongan teks.
 
 Adegan video tegak dapat ditulis sebagai fungsi biasa (lihat `01a-peta-level-1/index.py`) atau disusun dari daftar unsur dengan `board(...)` dari `tegak.py`: `A` kalimat Arab, `L` teks Latin, `N` catatan, `Row` baris kata, `Chg` perubahan kata, `Box` kartu, `Q` tebakan, `End` kartu penutup (lihat `08a-mubtada-khabar/index.py`). Tiap unsur menyebut kapan muncul dengan nama ucapan dari `narasi.md`.
+
+Pada video tegak, kecepatan suara dan jeda diatur di `suara.py` (`FLOW_SPEED`, `GAP`). Mesin suara tidak menjeda dengan tetap, sehingga tiap ucapan dipecah di titik, tanda tanya, tanda seru, dan titik dua; tiap kalimat dibuat sendiri, lalu disambung dengan hening sepanjang `GAP`. Jeda koma hanya dipanjangkan bila mesin suara sudah membuat jeda di situ. Jeda yang tertulis di `narasi.md`, misalnya `(0.3)`, dihitung ke dalam hening minimal itu.
+
+Tebakan (`Q` atau `quiz`) memberi waktu berpikir `THINK` detik, ditandai garis emas yang menyusut. Jeda sesudah ucapan `[soal]` di `narasi.md` harus sama dengan `THINK`.
+
+Tulisan Arab yang digambar di atas kotak (`panel`, `frame_box`) dikecilkan dan digeser sampai harakatnya berada di dalam kotak. Pada adegan `board(...)`, catatan (`N`, `L`) yang menyentuh harakat kalimat Arab (`A`) digeser menjauh paling banyak `NUDGE` piksel.
 
 Pemeriksaan suara menolak ucapan yang terdengar berbeda dari teksnya. Tiga hal yang sering membuatnya berhenti: ucapan yang terlalu pendek (dua kata), bilangan yang ditulis dengan huruf (tulis `{14|empat belas}`), dan istilah Arab (tulis `{tulisan|ejaan untuk mesin suara}`).
 

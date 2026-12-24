@@ -47,7 +47,7 @@ def s_bentuk(c, t, K):
         latin(c, label, y + 125, 56, a, f=BD, x=130, an=0)
         ar(c, form, y + 140, 150, a, x=470, limit=240, col=GOLD)
         if word:
-            ar(c, word, y + 115, 110, a, x=800, limit=300, ink=letter({at}, a))
+            ar(c, word, y + 108, 90, a, x=800, limit=300, ink=letter({at}, a))
             latin(c, meaning, y + 198, 38, a, MUTED, IT, x=800)
     note(c, "satu titik di bawah, di semua bentuk", 1320, R(t, K.at('titik', .4), .3), col=GOLD)
 
@@ -61,12 +61,12 @@ def s_enam(c, t, K):
         a = R(t, K.s('putus') + i * .5, .4)
         y = 700 + i * 330
         panel(c, 90, y, 900, 290, a, NAVY, .06)
-        ar(c, word, y + 180, 190, a, limit=600, ink=letter(idx, a))
-        latin(c, meaning, y + 255, 44, a, MUTED, IT)
+        ar(c, word, y + 150, 150, a, limit=600, ink=letter(idx, a))
+        latin(c, meaning, y + 262, 44, a, MUTED, IT)
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Tiga jenis kata")
+    closing(c, t, 0, K.s('next'), 'Kalam dan kalimah')
 
 
 SCENES = [s_pembuka, s_bentuk, s_enam, s_penutup]

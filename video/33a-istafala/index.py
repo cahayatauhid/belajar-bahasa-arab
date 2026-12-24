@@ -24,5 +24,5 @@ SCENES = [
         Row(4, 'اسْتَعْلَمَ', "meminta keterangan", ('peta', .8), y=300, pitch=170, sign=False),
         A('نَسْتَعِينُ', 1310, 'ajak', 115, col=GOLD),
     ),
-    board(End('Lanjutkan di buku Level 1')),
+    board(End('Satu akar, banyak kata')),
 ]

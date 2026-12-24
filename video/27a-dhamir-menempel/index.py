@@ -32,5 +32,5 @@ SCENES = [
         N("QS Al-Fatihah: 5", 870, ('ajak', 0, .3), 38),
         N("mana kata gantinya?", 960, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End("Fi'il madhi: akhiran pelaku")),
+    board(End('Dhamir yang tersembunyi')),
 ]

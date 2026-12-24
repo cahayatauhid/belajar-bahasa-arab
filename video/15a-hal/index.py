@@ -30,5 +30,5 @@ SCENES = [
         A('حَالٌ', 760, ('ajak', 0, .3), 260, col=GOLD),
         N("dalam keadaan apa?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End('Harf jarr: kata depan')),
+    board(End('Tamyiz: penjelas yang samar')),
 ]

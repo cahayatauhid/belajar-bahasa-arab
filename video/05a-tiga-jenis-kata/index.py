@@ -57,7 +57,7 @@ def s_kalimat(c, t, K):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "I'rab: penanda jabatan kata")
+    closing(c, t, 0, K.s('next'), "Tanda pengenal isim dan fi'il")
 
 
 SCENES = [s_pembuka, s_kelompok, s_tebak, s_kalimat, s_penutup]

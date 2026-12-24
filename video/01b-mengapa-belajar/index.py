@@ -111,7 +111,7 @@ def s_khazanah(c, t, K):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Kisah lahirnya ilmu nahwu")
+    closing(c, t, 0, K.s('next'), 'Kisah lahirnya ilmu nahwu')
 
 
 SCENES = [s_pembuka, s_kata, s_terjemah, s_khazanah, s_penutup]

@@ -27,5 +27,5 @@ SCENES = [
         A('نَسْتَعِينُ', 760, ('ajak', 0, .3), 200, head=1),
         N("siapa pelakunya?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End('Satu akar, banyak kata')),
+    board(End("Fi'il amr: kata perintah")),
 ]

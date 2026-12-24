@@ -327,6 +327,20 @@ def ar_width(t, sz):
     return AR.shape(t)[1] * sz / AR.upm
 
 
+def ar_extent(t, sz):
+    """Tinggi tinta kalimat Arab t: (di atas garis dasar, di bawah garis dasar), dalam piksel.
+
+    Dihitung dari titik-titik garis bentuk, termasuk harakat.
+    """
+    hi = lo = 0
+    for g, gx, gy, cl in AR.shape(t)[0]:
+        for op, a in AR.path(g):
+            for v in a[1::2]:
+                hi = max(hi, gy + v)
+                lo = min(lo, gy + v)
+    return hi * sz / AR.upm, -lo * sz / AR.upm
+
+
 def ar_words(c, t, x, y, sz, inks):
     """Kalimat Arab ditengahkan di x, dengan warna per kata.
 

@@ -58,7 +58,7 @@ slides/pelajaran-NN/index.html      → buka di browser, pakai _template/
 slides/_template/                    → style.css + script.js (shared)
 slides/logo.svg                      → copy logo untuk akses dari frontpage/template
 audio/                               → ceramah YouTube clips (ditambah belakangan)
-video/KODE-nama/index.py          → adegan video; render ke index.mp4 via Makefile (mp4 tidak masuk git)
+video/KODE-nama/index.py          → adegan video; render ke video/hasil/KODE-nama.mp4 via Makefile (mp4 tidak masuk git)
 video/KODE-nama/narasi.md         → teks narasi + waktu mulai tiap ucapan
 video/KODE-nama/suara/            → narr.flac + maps.json (satu pasangan) + takes/
 video/_template/                     → kode bersama (gambar, waktu, suara, render) + font + logo
@@ -131,7 +131,8 @@ Video (image terpisah dari image PDF):
 
 ```bash
 make video-image                            # one-time
-make video/06a-irab/index.mp4           # dari suara yang tersimpan
+make video/hasil/06a-irab.mp4           # dari suara yang tersimpan
+make video                              # semua video
 make suara-06a-irab                     # buat ulang suara; perlu model, hasil berbeda tiap kali
 ```
 

@@ -32,4 +32,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *tiga jenis kata*. (2.0)
+- [next] (0.2) Berikutnya: *kalam* dan *kalimah*. (2.0)

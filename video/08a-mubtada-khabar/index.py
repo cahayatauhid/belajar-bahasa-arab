@@ -35,5 +35,5 @@ SCENES = [
         A('الْحَمْدُ لِلَّهِ', 760, ('ajak', 0, .3), 170),
         N("mana yang dibicarakan?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End("Fa'il: pelaku pekerjaan")),
+    board(End('Tiga jenis khabar')),
 ]

@@ -30,5 +30,5 @@ SCENES = [
         A(BISMILLAH, 760, ('ajak', 0, .3), 120),
         N("kata mana yang mengikuti?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End('Hal: keterangan keadaan')),
+    board(End("Empat jenis tabi'")),
 ]

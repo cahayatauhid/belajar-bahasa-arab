@@ -32,5 +32,5 @@ SCENES = [
         A('قَالَ رَسُولُ اللَّهِ', 760, ('ajak', 0, .3), 150),
         N("siapa pelakunya?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End('Kana dan inna')),
+    board(End('Dari aktif ke pasif')),
 ]

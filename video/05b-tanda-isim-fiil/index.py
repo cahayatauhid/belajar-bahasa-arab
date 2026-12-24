@@ -32,5 +32,5 @@ SCENES = [
         A('الْحَمْدُ', 760, ('ajak', 0, .3), 200, head=2),
         N("isim, atau fi'il?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End("Mu'rab dan mabni")),
+    board(End("I'rab: penanda jabatan kata")),
 ]

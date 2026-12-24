@@ -26,5 +26,5 @@ SCENES = [
         Q(['يَقْرَأُ', 'اقْرَأْ'], 1, ('soal', .5), 'jawab', y=540, arabic=True, out='ajak'),
         L("?", 900, ('ajak', 0, .3), 260, GOLD),
     ),
-    board(End('Satu huruf tambahan')),
+    board(End('Akar tiga huruf')),
 ]

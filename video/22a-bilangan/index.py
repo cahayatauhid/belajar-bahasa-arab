@@ -25,5 +25,5 @@ SCENES = [
         L("tiga kitab", 700, ('ajak', 0, .3), 84),
         L("?", 920, ('ajak', 0, .3), 220, GOLD),
     ),
-    board(End('Syarat dan jawab')),
+    board(End("Tiga keadaan fi'il mudhari'")),
 ]

@@ -26,7 +26,7 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 3: Tebak
 
-- [soal] Sekarang coba. *Katabtu*: siapa yang menulis? (1.2)
+- [soal] Sekarang coba. *Katabtu*: siapa yang menulis? (3.0)
 - [jawab] *Saya*. Akhiran *tu* menunjuk diri sendiri.
 - [canda] (0.3) Satu kata, sudah lengkap dengan pelakunya.
 - [ajak] (0.3) Coba ubah: *kami menulis*. Bagaimana bunyinya? (0.4)

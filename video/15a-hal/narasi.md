@@ -23,11 +23,11 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 3: Tebak
 
-- [soal] Sekarang coba. Murid itu pergi *dengan tergesa-gesa*: yang mana? (1.2)
+- [soal] Sekarang coba. Murid itu pergi *dengan tergesa-gesa*: yang mana? (3.0)
 - [jawab] Yang *pertama*. Tanpa alif-lam, dan berakhir fathah.
 - [ajak] (0.3) Pagi ini, kita berangkat *dalam keadaan apa*? (0.4)
 
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *kata depan*. (2.0)
+- [next] (0.2) Berikutnya: penjelas bagi yang *samar*. (2.0)

@@ -42,9 +42,9 @@ Cara membaca tiap baris ucapan:
 - [ali] Kekeliruan seperti ini makin sering terjadi. Maka atas arahan *Ali bin Abi Thalib*,
 - [abu] Abu al-Aswad menyusun dasar *ilmu nahwu*.
 - [canda] (0.3) Ilmu besar, berawal dari salah paham di rumah.
-- [ajak] (0.3) Lalu, apa hubungan ilmu ini dengan *Al-Qur'an*? (0.4)
+- [ajak] (0.3) Lalu, siapa yang *meneruskan* ilmu ini? (0.4)
 
 ## Adegan 5: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: Al-Qur'an dan *kaidah bahasa Arab*. (2.0)
+- [next] (0.2) Berikutnya: *tujuh abad* ilmu nahwu. (2.0)

@@ -23,7 +23,7 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 3: Tebak
 
-- [soal] Sekarang coba. *Tujuh hari*. Kata hari itu laki-laki. Yang mana? (1.2)
+- [soal] Sekarang coba. *Tujuh hari*. Kata hari itu laki-laki. Yang mana? (3.0)
 - [jawab] Yang *pertama*, dengan ta marbuthah.
 - [canda] (0.3) Aturan yang sengaja melawan arus.
 - [ajak] (0.3) Lalu *tiga kitab*: bilangannya seperti apa? (0.4)
@@ -31,4 +31,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *syarat* dan *jawab*. (2.0)
+- [next] (0.2) Berikutnya: kata kerja yang *berganti penanda*. (2.0)

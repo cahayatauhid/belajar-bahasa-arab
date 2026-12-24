@@ -33,5 +33,5 @@ SCENES = [
         A(IKHLAS, 760, ('ajak', 0, .3), 150, words=(0,)),
         N("QS Al-Ikhlas: 3", 880, ('ajak', 0, .3), 38),
     ),
-    board(End('Dhamir yang menempel')),
+    board(End('Syarat dan jawab')),
 ]

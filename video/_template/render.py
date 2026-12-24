@@ -62,8 +62,9 @@ def video(lesson, lesson_mod, maps):
     if len(scenes) != len(lesson_mod.SCENES):
         raise SystemExit(f'maps.json berisi {len(scenes)} adegan, index.py berisi {len(lesson_mod.SCENES)}')
     w, h = lesson_mod.SIZE
-    out = lesson / 'index.mp4'
-    tmp = lesson / 'index.tmp.mp4'
+    out = lesson.parent / 'hasil' / f'{lesson.name}.mp4'
+    tmp = out.with_suffix('.tmp.mp4')
+    out.parent.mkdir(exist_ok=True)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error',
            '-f', 'rawvideo', '-pix_fmt', 'bgr0', '-s', f'{w}x{h}', '-r', str(FPS), '-i', '-',
            '-i', str(lesson / 'suara/narr.flac'),

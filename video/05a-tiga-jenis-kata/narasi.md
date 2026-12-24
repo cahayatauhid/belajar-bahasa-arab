@@ -23,7 +23,7 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 3: Tebak
 
-- [soal] Sekarang coba. Kata *kitab*, masuk kelompok mana? (1.2)
+- [soal] Sekarang coba. Kata *kitab*, masuk kelompok mana? (3.0)
 - [jawab] *Isim*. Ia benda, dan tidak menunjukkan waktu. (0.3)
 
 ## Adegan 4: Dalam satu kalimat
@@ -35,4 +35,4 @@ Cara membaca tiap baris ucapan:
 ## Adegan 5: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *penanda jabatan* kata. (2.0)
+- [next] (0.2) Berikutnya: *tanda pengenal* kata. (2.0)

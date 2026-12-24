@@ -98,7 +98,7 @@ def s_lahir(c, t, K):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Al-Qur'an dan kaidah bahasa Arab")
+    closing(c, t, 0, K.s('next'), 'Tujuh abad ilmu nahwu')
 
 
 SCENES = [s_pembuka, s_kisah, s_beda, s_lahir, s_penutup]

@@ -26,11 +26,11 @@ Cara membaca tiap baris ucapan:
 ## Adegan 3: Jamak dan tebak
 
 - [jamak] Untuk jamak, ada tambahan di belakang: *yaktubuna*, mereka menulis.
-- [soal] (0.3) Sekarang coba. *Na'budu*, dalam Al-Fatihah: siapa pelakunya? (1.2)
+- [soal] (0.3) Sekarang coba. *Na'budu*, dalam Al-Fatihah: siapa pelakunya? (3.0)
 - [jawab] *Kami*. Awalan *nun* berarti kami.
 - [ajak] (0.3) Lalu *nasta'in*: siapa? (0.4)
 
 ## Adegan 4: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: satu akar, *banyak kata*. (2.0)
+- [next] (0.2) Berikutnya: *kata perintah*. (2.0)

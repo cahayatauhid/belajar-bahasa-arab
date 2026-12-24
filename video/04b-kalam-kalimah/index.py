@@ -29,5 +29,5 @@ SCENES = [
         A('قَامَ زَيْدٌ', 1140, 'ajak', 150),
         N("kalam, atau kalimah?", 1260, 'ajak', 48, GOLD),
     ),
-    board(End("Tanda pengenal isim dan fi'il")),
+    board(End('Tiga jenis kata')),
 ]

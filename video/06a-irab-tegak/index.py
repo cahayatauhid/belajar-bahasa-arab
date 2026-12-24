@@ -72,7 +72,7 @@ def s_penanda_tukar(c, t, K):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Dari aktif ke pasif")
+    closing(c, t, 0, K.s('next'), "Mu'rab dan mabni")
 
 
 SCENES = [s_pembuka, s_penanda, s_tukar, s_penanda_tukar, s_penutup]

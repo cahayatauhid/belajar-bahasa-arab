@@ -31,11 +31,11 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 4: Tebak
 
-- [soal] Sekarang coba. *Pena Zaid*: yang mana? (1.2)
+- [soal] Sekarang coba. *Pena Zaid*: yang mana? (3.0)
 - [jawab] Yang *pertama*. Tanpa tanwin di depan, kasrah di belakang.
 - [ajak] (0.3) Dalam *bismillah*, kata mana yang berakhir kasrah? (0.4)
 
 ## Adegan 5: Penutup
 
 - [unduh] Bukunya *gratis*. Alamatnya ada di layar.
-- [next] (0.2) Berikutnya: *akar tiga huruf*. (2.0)
+- [next] (0.2) Berikutnya: bilangan *tiga sampai sepuluh*. (2.0)

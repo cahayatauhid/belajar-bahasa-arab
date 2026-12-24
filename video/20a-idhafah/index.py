@@ -51,7 +51,7 @@ def s_lapis(c, t, K):
     words = LAYERED.split(' ')
     g = R(t, K.s('semua'), .3)
     ar(c, LAYERED, 500, 150, a, ink=signs(LAYERED, {0: 0, 1: g, 2: g}, a))
-    latin(c, "kitab anak si Muslim", 620, 60, R(t, K.at('tiga', .5), .3), f=BD)
+    latin(c, "kitab anak si Muslim", 645, 60, R(t, K.at('tiga', .5), .3), f=BD)
     for i, (word, label) in enumerate(zip(words, ["kitab", "anak", "si Muslim"])):
         s = R(t, K.s('tiga') + i * .45, .3)
         y = 740 + i * 165
@@ -71,7 +71,7 @@ def s_tebak(c, t, K):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Akar tiga huruf")
+    closing(c, t, 0, K.s('next'), 'Bilangan 3 sampai 10')
 
 
 SCENES = [s_pembuka, s_gabung, s_lapis, s_tebak, s_penutup]

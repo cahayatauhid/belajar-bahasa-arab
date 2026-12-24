@@ -29,7 +29,7 @@ Cara membaca tiap baris ucapan:
 
 ## Adegan 4: Tebak
 
-- [soal] Sekarang coba. Sesudah *inna*: yang mana? (1.2)
+- [soal] Sekarang coba. Sesudah *inna*: yang mana? (3.0)
 - [jawab] Yang *pertama*. Inna mengubah kata sesudahnya menjadi fathah.
 - [ajak] (0.3) Ayat mana yang kita hafal, yang diawali *inna*? (0.4)
 

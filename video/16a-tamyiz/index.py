@@ -23,5 +23,5 @@ SCENES = [
         N("QS Yusuf: 4", 1190, 'ajak', 38),
         N("mana tamyiznya?", 1270, 'ajak', 48, GOLD),
     ),
-    board(End('Bilangan 3 sampai 10')),
+    board(End('Harf jarr: kata depan')),
 ]

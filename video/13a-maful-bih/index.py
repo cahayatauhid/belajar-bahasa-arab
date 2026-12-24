@@ -28,5 +28,5 @@ SCENES = [
         A('قَرَأَ الْكِتَابَ زَيْدٌ', 760, ('ajak', 0, .3), 140, gold=(1, 2)),
         N("apakah artinya berubah?", 900, ('ajak', 0, .3), 48, GOLD),
     ),
-    board(End('Tamyiz: penjelas yang samar')),
+    board(End('Hal: keterangan keadaan')),
 ]

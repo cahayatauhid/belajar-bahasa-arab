@@ -115,7 +115,7 @@ def lerp_col(u):
 
 
 def s_penutup(c, t, K):
-    closing(c, t, 0, K.s('next'), "Huruf yang berubah bentuk")
+    closing(c, t, 0, K.s('next'), 'Huruf yang berubah bentuk')
 
 
 SCENES = [s_pembuka, s_gravitasi, s_bahasa, s_akibat, s_penutup]
