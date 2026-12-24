@@ -9,6 +9,16 @@ Video pendek bernarasi. Tiap folder `video/KODE-nama/` adalah satu video; kode d
 | `06a-irab` | Mendatar, 1 menit 58 detik. Diterima pengajar (24 Desember 2026). Belum diterbitkan. |
 | `01a-peta-level-1` | Tegak, 43 detik. Draf, menunggu tinjauan pengajar. |
 | `01b-mengapa-belajar` | Tegak, 41 detik. Draf, menunggu tinjauan pengajar. |
+| `02a-kisah-nahwu` | Tegak, 42 detik. Kisah putri Abu al-Aswad berasal dari luar textbook; susunan katanya perlu diperiksa. Draf, menunggu tinjauan pengajar. |
+| `03a-gravitasi` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
+| `04a-bentuk-huruf` | Tegak, 29 detik. Draf, menunggu tinjauan pengajar. |
+| `05a-tiga-jenis-kata` | Tegak, 36 detik. Draf, menunggu tinjauan pengajar. |
+| `06a-irab-tegak` | Tegak, 34 detik. Versi ringkas dari `06a-irab`. Draf, menunggu tinjauan pengajar. |
+| `10a-aktif-pasif` | Tegak, 33 detik. Draf, menunggu tinjauan pengajar. |
+| `20a-idhafah` | Tegak, 37 detik. Draf, menunggu tinjauan pengajar. |
+| `30a-akar-wazan` | Tegak, 34 detik. Draf, menunggu tinjauan pengajar. |
+
+Untuk membuat suara, video, dan lembar contoh frame sekaligus: `_build/video/buat.sh 03a-gravitasi <folder lembar contoh>`.
 
 ## Isi Folder
 

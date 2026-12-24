@@ -105,8 +105,8 @@ def head(c, s, al, y=290, sz=88):
     latin(c, s, y, sz, al, f=BD)
 
 
-def note(c, s, y, al, sz=42, col=MUTED):
-    latin(c, s, y, sz, al, col, IT)
+def note(c, s, y, al, sz=42, col=MUTED, x=W / 2):
+    latin(c, s, y, sz, al, col, IT, x=x)
 
 
 def panel(c, x, y, w, h, al, fill=NAVY, tint=1.0, r=22):
@@ -202,3 +202,46 @@ def closing(c, t, show, next_at, next_title):
     latin(c, next_title, 1220, 58, n, f=BD)
     text(c, CREDIT, W / 2, 1590, 30, MUTED, a)
     text(c, 'Cahaya Tauhid  \u00b7  CC BY-SA 4.0', W / 2, 1640, 30, MUTED, a)
+
+
+def word_rows(c, items, y, pitch=165, x=140, w=800):
+    """Daftar kata Arab beserta keterangannya, satu baris per kata.
+
+    items: (kata Arab, ink atau None, keterangan, warna keterangan, alpha, geser y).
+    """
+    for i, (word, ink, label, col, al, dy) in enumerate(items):
+        if al <= .004:
+            continue
+        ry = y + i * pitch + dy
+        panel(c, x, ry, w, pitch - 28, al, NAVY, .06)
+        ar(c, word, ry + pitch * .56, pitch * .58, al, x=x + w - 190, limit=330, ink=ink)
+        latin(c, label, ry + pitch * .52, pitch * .34, al, col, BD, x=x + 50, limit=w - 440, an=0)
+
+
+def arrow(c, x, y, al, size=70, left=False, col=GOLD):
+    """Panah mendatar berpusat di (x, y). Digambar sendiri: font tidak memuat tanda panah."""
+    if al <= .004:
+        return
+    d = -1 if left else 1
+    c.set_source_rgba(*col, al)
+    c.set_line_width(size * .1)
+    c.move_to(x - d * size / 2, y)
+    c.line_to(x + d * size / 2, y)
+    c.move_to(x + d * (size / 2 - size * .28), y - size * .24)
+    c.line_to(x + d * size / 2, y)
+    c.line_to(x + d * (size / 2 - size * .28), y + size * .24)
+    c.stroke()
+
+
+def unequal(c, x, y, al, size=80, col=GOLD):
+    """Tanda tidak sama dengan, berpusat di (x, y)."""
+    if al <= .004:
+        return
+    c.set_source_rgba(*col, al)
+    c.set_line_width(size * .1)
+    for dy in (-size * .15, size * .15):
+        c.move_to(x - size / 2, y + dy)
+        c.line_to(x + size / 2, y + dy)
+    c.move_to(x - size * .2, y + size * .4)
+    c.line_to(x + size * .2, y - size * .4)
+    c.stroke()

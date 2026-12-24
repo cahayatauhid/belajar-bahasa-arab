@@ -1,6 +1,6 @@
 # Rencana Video Level 1
 
-Status: daftar gelombang pertama dan nama folder sudah disetujui. Video 01a dan 01b sudah berupa draf.
+Status: sepuluh video gelombang pertama sudah berupa draf dan menunggu tinjauan pengajar. Status tiap video ada di `video/README.md`.
 
 ## Peran Video
 

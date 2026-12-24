@@ -163,6 +163,20 @@ def make_term(key, take):
     return require('istilah', key, best, heard)
 
 
+def unloop(h):
+    """Buang ulangan yang terpotong di akhir hasil pengenal suara.
+
+    Pada ucapan pendek (sekitar 2 detik) pengenal suara kadang menulis kalimat
+    yang sama dua kali, dan ulangan itu selalu terpotong di tengah. Suaranya
+    sendiri tidak berulang: panjangnya sesuai dengan satu kali ucapan. Ulangan
+    yang utuh tidak dibuang, sehingga suara yang benar-benar berulang tetap gagal.
+    """
+    m = re.match(r'(.+?[.?!]) (.+)$', h)
+    if m and len(m.group(2)) < len(m.group(1)) and m.group(1).startswith(m.group(2)):
+        return m.group(1)
+    return h
+
+
 def make_line(text, shown):
     """Ucapan bahasa Indonesia: dicoba sampai 3 kali.
 
@@ -173,7 +187,7 @@ def make_line(text, shown):
     heard = []
     for _ in range(3):
         x = say(text, 'id', .97)
-        h = hear(x, 'id')
+        h = unloop(hear(x, 'id'))
         heard.append(h)
         score = max(similar(words(h), words(text)), similar(words(h), words(shown)))
         if best is None or score > best[0]:
