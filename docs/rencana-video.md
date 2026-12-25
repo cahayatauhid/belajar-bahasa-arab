@@ -218,6 +218,9 @@ Hal-hal berikut diputuskan saat draf dibuat dan belum diperiksa pengajar.
 ## Yang Masih Terbuka
 
 - **Tempat terbit.** Usulan: YouTube sebagai tempat utama (Shorts dan satu daftar putar berurutan), file yang sama diteruskan lewat WhatsApp dan diunggah ke Instagram Reels. Belum diputuskan.
+- **Tinjauan kedua.** Tinjauan pertama (video 01 sampai 10) menghasilkan perbaikan urutan "Berikutnya", tempo suara, jeda, waktu berpikir pada tebakan, dan tulisan Arab di dalam kotak. Seluruh 38 video sudah dibuat ulang dan belum ditinjau lagi.
+- **Yang hanya bisa dinilai dengan mendengar.** Tiap kalimat kini dibuat suaranya secara terpisah, sehingga kata pembuka sebelum titik dua ("Berikutnya:") mungkin terdengar terputus. Koma yang dibaca mesin tanpa jeda tetap tanpa jeda.
+- **Adegan tiga contoh.** Pada 08b, 12a, 12b, 13a, dan 23a, jarak antara terjemahan satu contoh dan catatan contoh berikutnya masih sempit.
 - **Contoh ayat di Pelajaran 3.** Perubahan satu harakat yang membalik makna ayat tidak dibuat videonya, karena video itu akan menampilkan bacaan yang keliru atas sebuah ayat.
 
 ## Yang Sudah Diputuskan
